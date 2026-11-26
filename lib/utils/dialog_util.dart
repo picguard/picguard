@@ -706,7 +706,7 @@ class DialogUtil {
   /// check updates
   static Future<void> openDebugPage() async {
     final context = navigatorKey.currentContext!;
-    final themeData = Theme.of(context);
+    // final themeData = Theme.of(context);
     final t = Translations.of(context);
     await NavigatorUtil.push(
       TalkerScreen(
