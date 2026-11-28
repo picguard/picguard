@@ -46,6 +46,23 @@
     "changelog": "Changelog",
     "thirdPartyLicense": "Third Party Licenses"
   },
+  "donatePage": {
+    "title": "Support the Developer",
+    "description": "If you enjoy using $appName, consider making a donation. Every contribution helps improve the app.",
+    "tiers(map)": {
+      "0": "A little gesture",
+      "5": "Buy me a coffee",
+      "10": "Great support",
+      "20": "Amazing support"
+    },
+    "restore": "Restore Purchases",
+    "purchasing": "Processing...",
+    "purchaseSuccess": "Thank you for your generous support!",
+    "purchaseCanceled": "Purchase canceled.",
+    "purchaseError": "Purchase failed. Please try again later.",
+    "notAvailable": "In-app purchases are not available on this device.",
+    "noProducts": "No donation options are available right now."
+  },
   "colors": {
     "white": "White",
     "grey": "Grey",

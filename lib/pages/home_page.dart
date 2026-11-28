@@ -94,9 +94,15 @@ class _HomePageState extends State<HomePage>
   @override
   Widget build(BuildContext context) {
     final t = Translations.of(context);
+    final bottom = MediaQuery.paddingOf(context).bottom;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final appName = t.appName(flavor: AppConfig.shared.flavor);
-    const padding = EdgeInsets.symmetric(horizontal: paddingSize, vertical: 20);
+    final padding = EdgeInsets.fromLTRB(
+      paddingSize,
+      20,
+      paddingSize,
+      bottom + 20,
+    );
 
     Widget child = Scaffold(
       appBar: isMobile

@@ -34,6 +34,21 @@ class AppConfig {
   String get flathubAppId =>
       isPro ? 'com.kjxbyz.PicGuardPro' : 'com.kjxbyz.PicGuard';
 
+  /// 捐赠产品 ID（非消耗型），按金额档位升序排列。
+  List<String> get donationProductIds => isPro
+      ? const [
+          'pg_pro_donate_0',
+          'pg_pro_donate_5',
+          'pg_pro_donate_10',
+          'pg_pro_donate_20',
+        ]
+      : const [
+          'pg_free_donate_0',
+          'pg_free_donate_5',
+          'pg_free_donate_10',
+          'pg_free_donate_20',
+        ];
+
   String get trayIcon =>
       isPro ? Assets.logo.pro.trayIcon : Assets.logo.trayIcon;
 

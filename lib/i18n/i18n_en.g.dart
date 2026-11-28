@@ -20,20 +20,21 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	/// Constructing via the enum [AppLocale.build] is preferred.
 	Translations({Map<String, Node>? overrides, PluralResolver? cardinalResolver, PluralResolver? ordinalResolver, TranslationMetadata<AppLocale, Translations>? meta})
 		: assert(overrides == null, 'Set "translation_overrides: true" in order to enable this feature.'),
-		  $meta = meta ?? TranslationMetadata(
+		  _meta = meta ?? TranslationMetadata(
 		    locale: AppLocale.en,
 		    overrides: overrides ?? {},
 		    cardinalResolver: cardinalResolver,
 		    ordinalResolver: ordinalResolver,
 		  ) {
-		$meta.setFlatMapFunction(_flatMapFunction);
+		_meta.setFlatMapFunction(_flatMapFunction);
 	}
 
 	/// Metadata for the translations of <en>.
-	@override final TranslationMetadata<AppLocale, Translations> $meta;
+	final TranslationMetadata<AppLocale, Translations> _meta;
+	@override TranslationMetadata<AppLocale, Translations> get $meta => _meta;
 
 	/// Access flat map
-	dynamic operator[](String key) => $meta.getTranslation(key);
+	dynamic operator[](String key) => _meta.getTranslation(key);
 
 	late final Translations _root = this; // ignore: unused_field
 
@@ -53,6 +54,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	late final Translations$homePage$en homePage = Translations$homePage$en.internal(_root);
 	late final Translations$aboutPage$en aboutPage = Translations$aboutPage$en.internal(_root);
+	late final Translations$donatePage$en donatePage = Translations$donatePage$en.internal(_root);
 	late final Translations$colors$en colors = Translations$colors$en.internal(_root);
 	late final Translations$menus$en menus = Translations$menus$en.internal(_root);
 	late final Translations$buttons$en buttons = Translations$buttons$en.internal(_root);
@@ -197,6 +199,49 @@ class Translations$aboutPage$en {
 
 	/// en: 'Third Party Licenses'
 	String get thirdPartyLicense => 'Third Party Licenses';
+}
+
+// Path: donatePage
+class Translations$donatePage$en {
+	Translations$donatePage$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Support the Developer'
+	String get title => 'Support the Developer';
+
+	/// en: 'If you enjoy using $appName, consider making a donation. Every contribution helps improve the app.'
+	String description({required Object appName}) => 'If you enjoy using ${appName}, consider making a donation. Every contribution helps improve the app.';
+
+	Map<String, String> get tiers => {
+		'0': 'A little gesture',
+		'5': 'Buy me a coffee',
+		'10': 'Great support',
+		'20': 'Amazing support',
+	};
+
+	/// en: 'Restore Purchases'
+	String get restore => 'Restore Purchases';
+
+	/// en: 'Processing...'
+	String get purchasing => 'Processing...';
+
+	/// en: 'Thank you for your generous support!'
+	String get purchaseSuccess => 'Thank you for your generous support!';
+
+	/// en: 'Purchase canceled.'
+	String get purchaseCanceled => 'Purchase canceled.';
+
+	/// en: 'Purchase failed. Please try again later.'
+	String get purchaseError => 'Purchase failed. Please try again later.';
+
+	/// en: 'In-app purchases are not available on this device.'
+	String get notAvailable => 'In-app purchases are not available on this device.';
+
+	/// en: 'No donation options are available right now.'
+	String get noProducts => 'No donation options are available right now.';
 }
 
 // Path: colors
@@ -501,6 +546,19 @@ extension on Translations {
 			'aboutPage.appLicense' => 'Application License',
 			'aboutPage.changelog' => 'Changelog',
 			'aboutPage.thirdPartyLicense' => 'Third Party Licenses',
+			'donatePage.title' => 'Support the Developer',
+			'donatePage.description' => ({required Object appName}) => 'If you enjoy using ${appName}, consider making a donation. Every contribution helps improve the app.',
+			'donatePage.tiers."0"' => 'A little gesture',
+			'donatePage.tiers."5"' => 'Buy me a coffee',
+			'donatePage.tiers."10"' => 'Great support',
+			'donatePage.tiers."20"' => 'Amazing support',
+			'donatePage.restore' => 'Restore Purchases',
+			'donatePage.purchasing' => 'Processing...',
+			'donatePage.purchaseSuccess' => 'Thank you for your generous support!',
+			'donatePage.purchaseCanceled' => 'Purchase canceled.',
+			'donatePage.purchaseError' => 'Purchase failed. Please try again later.',
+			'donatePage.notAvailable' => 'In-app purchases are not available on this device.',
+			'donatePage.noProducts' => 'No donation options are available right now.',
 			'colors.white' => 'White',
 			'colors.grey' => 'Grey',
 			'colors.black' => 'Black',

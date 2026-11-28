@@ -16,22 +16,22 @@ class TranslationsIt extends Translations with BaseTranslations<AppLocale, Trans
 	/// Constructing via the enum [AppLocale.build] is preferred.
 	TranslationsIt({Map<String, Node>? overrides, PluralResolver? cardinalResolver, PluralResolver? ordinalResolver, TranslationMetadata<AppLocale, Translations>? meta})
 		: assert(overrides == null, 'Set "translation_overrides: true" in order to enable this feature.'),
-		  $meta = meta ?? TranslationMetadata(
+		  _meta = meta ?? TranslationMetadata(
 		    locale: AppLocale.it,
 		    overrides: overrides ?? {},
 		    cardinalResolver: cardinalResolver,
 		    ordinalResolver: ordinalResolver,
 		  ),
 		  super(cardinalResolver: cardinalResolver, ordinalResolver: ordinalResolver) {
-		super.$meta.setFlatMapFunction($meta.getTranslation); // copy base translations to super.$meta
-		$meta.setFlatMapFunction(_flatMapFunction);
+		_meta.setFlatMapFunction(_flatMapFunction);
 	}
 
 	/// Metadata for the translations of <it>.
-	@override final TranslationMetadata<AppLocale, Translations> $meta;
+	final TranslationMetadata<AppLocale, Translations> _meta;
+	@override TranslationMetadata<AppLocale, Translations> get $meta => _meta;
 
 	/// Access flat map
-	@override dynamic operator[](String key) => $meta.getTranslation(key) ?? super.$meta.getTranslation(key);
+	@override dynamic operator[](String key) => _meta.getTranslation(key) ?? super[key];
 
 	late final TranslationsIt _root = this; // ignore: unused_field
 
@@ -49,6 +49,7 @@ class TranslationsIt extends Translations with BaseTranslations<AppLocale, Trans
 	}
 	@override late final _Translations$homePage$it homePage = _Translations$homePage$it._(_root);
 	@override late final _Translations$aboutPage$it aboutPage = _Translations$aboutPage$it._(_root);
+	@override late final _Translations$donatePage$it donatePage = _Translations$donatePage$it._(_root);
 	@override late final _Translations$colors$it colors = _Translations$colors$it._(_root);
 	@override late final _Translations$menus$it menus = _Translations$menus$it._(_root);
 	@override late final _Translations$buttons$it buttons = _Translations$buttons$it._(_root);
@@ -115,6 +116,30 @@ class _Translations$aboutPage$it extends Translations$aboutPage$en {
 	@override String get appLicense => 'Licenza di applicazione';
 	@override String get changelog => 'Changelog';
 	@override String get thirdPartyLicense => 'Licenze di terze parti';
+}
+
+// Path: donatePage
+class _Translations$donatePage$it extends Translations$donatePage$en {
+	_Translations$donatePage$it._(TranslationsIt root) : this._root = root, super.internal(root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Supporta lo sviluppatore';
+	@override String description({required Object appName}) => 'Se ti piace usare ${appName}, considera una donazione. Ogni contributo aiuta a migliorare l\'app.';
+	@override Map<String, String> get tiers => {
+		'0': 'Un piccolo gesto',
+		'5': 'Offrimi un caffè',
+		'10': 'Ottimo supporto',
+		'20': 'Supporto straordinario',
+	};
+	@override String get restore => 'Ripristina acquisti';
+	@override String get purchasing => 'Elaborazione...';
+	@override String get purchaseSuccess => 'Grazie per il tuo generoso supporto!';
+	@override String get purchaseCanceled => 'Acquisto annullato.';
+	@override String get purchaseError => 'Acquisto non riuscito. Riprova più tardi.';
+	@override String get notAvailable => 'Gli acquisti in-app non sono disponibili su questo dispositivo.';
+	@override String get noProducts => 'Nessuna opzione di donazione disponibile al momento.';
 }
 
 // Path: colors
@@ -324,6 +349,19 @@ extension on TranslationsIt {
 			'aboutPage.appLicense' => 'Licenza di applicazione',
 			'aboutPage.changelog' => 'Changelog',
 			'aboutPage.thirdPartyLicense' => 'Licenze di terze parti',
+			'donatePage.title' => 'Supporta lo sviluppatore',
+			'donatePage.description' => ({required Object appName}) => 'Se ti piace usare ${appName}, considera una donazione. Ogni contributo aiuta a migliorare l\'app.',
+			'donatePage.tiers."0"' => 'Un piccolo gesto',
+			'donatePage.tiers."5"' => 'Offrimi un caffè',
+			'donatePage.tiers."10"' => 'Ottimo supporto',
+			'donatePage.tiers."20"' => 'Supporto straordinario',
+			'donatePage.restore' => 'Ripristina acquisti',
+			'donatePage.purchasing' => 'Elaborazione...',
+			'donatePage.purchaseSuccess' => 'Grazie per il tuo generoso supporto!',
+			'donatePage.purchaseCanceled' => 'Acquisto annullato.',
+			'donatePage.purchaseError' => 'Acquisto non riuscito. Riprova più tardi.',
+			'donatePage.notAvailable' => 'Gli acquisti in-app non sono disponibili su questo dispositivo.',
+			'donatePage.noProducts' => 'Nessuna opzione di donazione disponibile al momento.',
 			'colors.white' => 'Bianco',
 			'colors.grey' => 'Grigio',
 			'colors.black' => 'Nero',

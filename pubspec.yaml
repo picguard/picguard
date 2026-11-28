@@ -14,7 +14,7 @@ publish_to: 'none'
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 5.7.2+481
+version: 6.0.0+501
 
 environment:
   sdk: '>=3.13.0 <4.0.0'
@@ -41,6 +41,7 @@ dependencies:
   gap: ^3.1.0
   image_gallery_saver_plus: ^5.1.1
   image_picker: ^1.2.4
+  in_app_purchase: ^3.3.1
   keyboard_dismisser: ^3.0.0
   material_ui: ^1.11.1
   menu_bar: ^1.0.0
