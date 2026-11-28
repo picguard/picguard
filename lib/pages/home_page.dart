@@ -15,7 +15,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart' hide TextInput;
 import 'package:mime/mime.dart';
 
-import 'package:app_settings/app_settings.dart';
 import 'package:collection/collection.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:file_saver/file_saver.dart';
@@ -31,6 +30,7 @@ import 'package:intl/intl.dart' hide TextDirection;
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 import 'package:multi_image_picker_view/multi_image_picker_view.dart';
 import 'package:path/path.dart' hide context;
+import 'package:permission_handler/permission_handler.dart';
 
 import '../app/config.dart';
 import '../constants/constants.dart';
@@ -505,7 +505,7 @@ class _HomePageState extends State<HomePage>
         );
 
         if (result == true) {
-          await AppSettings.openAppSettings().whenComplete(NavigatorUtil.pop);
+          await openAppSettings().whenComplete(NavigatorUtil.pop);
         }
         return;
       }
@@ -791,7 +791,7 @@ class _HomePageState extends State<HomePage>
       );
 
       if (result == true) {
-        await AppSettings.openAppSettings().whenComplete(NavigatorUtil.pop);
+        await openAppSettings().whenComplete(NavigatorUtil.pop);
       }
 
       return [];
