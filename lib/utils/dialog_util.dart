@@ -5,7 +5,8 @@
 import 'dart:math';
 
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:about/about.dart';
 import 'package:collection/collection.dart';
@@ -22,6 +23,7 @@ import '../generated/colors.gen.dart';
 import '../i18n/i18n.g.dart';
 import '../logger/logger.dart';
 import '../models/models.dart';
+import '../pages/pages.dart';
 import '../types/types.dart';
 import '../widgets/widgets.dart';
 import 'navigator_util.dart';
@@ -669,6 +671,22 @@ class DialogUtil {
           icon: const Icon(Icons.favorite),
           title: Text(t.aboutPage.thirdPartyLicense),
         ),
+        FutureBuilder<bool>(
+          future: InAppPurchase.instance.isAvailable(),
+          builder: (context, snapshot) {
+            if (snapshot.data != true) return const SizedBox.shrink();
+            return ListTile(
+              leading: const Icon(Icons.volunteer_activism),
+              title: Text(t.donatePage.title),
+              trailing: Icon(
+                Directionality.of(context) == .ltr
+                    ? Icons.chevron_right
+                    : Icons.chevron_left,
+              ),
+              onTap: () => NavigatorUtil.push(const DonatePage()),
+            );
+          },
+        ),
         ListTile(
           leading: const Icon(Icons.privacy_tip),
           title: Text(t.menus.privacy),
@@ -706,13 +724,13 @@ class DialogUtil {
   /// check updates
   static Future<void> openDebugPage() async {
     final context = navigatorKey.currentContext!;
-    final themeData = Theme.of(context);
+    // final themeData = Theme.of(context);
     final t = Translations.of(context);
     await NavigatorUtil.push(
       TalkerScreen(
         appBarTitle: t.appName(flavor: AppConfig.shared.flavor),
         talker: talker,
-        theme: TalkerScreenTheme.fromTheme(themeData),
+        // theme: TalkerScreenTheme.fromTheme(themeData),
       ),
     );
   }

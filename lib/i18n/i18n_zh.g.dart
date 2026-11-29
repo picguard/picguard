@@ -16,22 +16,22 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	/// Constructing via the enum [AppLocale.build] is preferred.
 	TranslationsZh({Map<String, Node>? overrides, PluralResolver? cardinalResolver, PluralResolver? ordinalResolver, TranslationMetadata<AppLocale, Translations>? meta})
 		: assert(overrides == null, 'Set "translation_overrides: true" in order to enable this feature.'),
-		  $meta = meta ?? TranslationMetadata(
+		  _meta = meta ?? TranslationMetadata(
 		    locale: AppLocale.zh,
 		    overrides: overrides ?? {},
 		    cardinalResolver: cardinalResolver,
 		    ordinalResolver: ordinalResolver,
 		  ),
 		  super(cardinalResolver: cardinalResolver, ordinalResolver: ordinalResolver) {
-		super.$meta.setFlatMapFunction($meta.getTranslation); // copy base translations to super.$meta
-		$meta.setFlatMapFunction(_flatMapFunction);
+		_meta.setFlatMapFunction(_flatMapFunction);
 	}
 
 	/// Metadata for the translations of <zh>.
-	@override final TranslationMetadata<AppLocale, Translations> $meta;
+	final TranslationMetadata<AppLocale, Translations> _meta;
+	@override TranslationMetadata<AppLocale, Translations> get $meta => _meta;
 
 	/// Access flat map
-	@override dynamic operator[](String key) => $meta.getTranslation(key) ?? super.$meta.getTranslation(key);
+	@override dynamic operator[](String key) => _meta.getTranslation(key) ?? super[key];
 
 	late final TranslationsZh _root = this; // ignore: unused_field
 
@@ -49,6 +49,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	}
 	@override late final _Translations$homePage$zh homePage = _Translations$homePage$zh._(_root);
 	@override late final _Translations$aboutPage$zh aboutPage = _Translations$aboutPage$zh._(_root);
+	@override late final _Translations$donatePage$zh donatePage = _Translations$donatePage$zh._(_root);
 	@override late final _Translations$colors$zh colors = _Translations$colors$zh._(_root);
 	@override late final _Translations$menus$zh menus = _Translations$menus$zh._(_root);
 	@override late final _Translations$buttons$zh buttons = _Translations$buttons$zh._(_root);
@@ -115,6 +116,30 @@ class _Translations$aboutPage$zh extends Translations$aboutPage$en {
 	@override String get appLicense => '应用许可证';
 	@override String get changelog => '变更日志';
 	@override String get thirdPartyLicense => '第三方许可证';
+}
+
+// Path: donatePage
+class _Translations$donatePage$zh extends Translations$donatePage$en {
+	_Translations$donatePage$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '支持开发者';
+	@override String description({required Object appName}) => '如果你喜欢 ${appName}，欢迎捐赠支持。每一份心意都会帮助应用变得更好。';
+	@override Map<String, String> get tiers => {
+		'0': '一点心意',
+		'5': '请我喝杯咖啡',
+		'10': '大力支持',
+		'20': '超级支持',
+	};
+	@override String get restore => '恢复购买';
+	@override String get purchasing => '处理中...';
+	@override String get purchaseSuccess => '感谢你的慷慨支持！';
+	@override String get purchaseCanceled => '已取消购买。';
+	@override String get purchaseError => '购买失败，请稍后再试。';
+	@override String get notAvailable => '当前设备不支持应用内购买。';
+	@override String get noProducts => '暂时没有可用的捐赠项目。';
 }
 
 // Path: colors
@@ -324,6 +349,19 @@ extension on TranslationsZh {
 			'aboutPage.appLicense' => '应用许可证',
 			'aboutPage.changelog' => '变更日志',
 			'aboutPage.thirdPartyLicense' => '第三方许可证',
+			'donatePage.title' => '支持开发者',
+			'donatePage.description' => ({required Object appName}) => '如果你喜欢 ${appName}，欢迎捐赠支持。每一份心意都会帮助应用变得更好。',
+			'donatePage.tiers."0"' => '一点心意',
+			'donatePage.tiers."5"' => '请我喝杯咖啡',
+			'donatePage.tiers."10"' => '大力支持',
+			'donatePage.tiers."20"' => '超级支持',
+			'donatePage.restore' => '恢复购买',
+			'donatePage.purchasing' => '处理中...',
+			'donatePage.purchaseSuccess' => '感谢你的慷慨支持！',
+			'donatePage.purchaseCanceled' => '已取消购买。',
+			'donatePage.purchaseError' => '购买失败，请稍后再试。',
+			'donatePage.notAvailable' => '当前设备不支持应用内购买。',
+			'donatePage.noProducts' => '暂时没有可用的捐赠项目。',
 			'colors.white' => '白色',
 			'colors.grey' => '灰色',
 			'colors.black' => '黑色',

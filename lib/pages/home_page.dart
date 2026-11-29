@@ -11,11 +11,10 @@ import 'dart:ui' as ui;
 import 'package:bot_toast/bot_toast.dart';
 import 'package:desktop_drop/desktop_drop.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart' hide TextInput;
 import 'package:mime/mime.dart';
 
-import 'package:app_settings/app_settings.dart';
 import 'package:collection/collection.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:file_saver/file_saver.dart';
@@ -31,6 +30,7 @@ import 'package:intl/intl.dart' hide TextDirection;
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 import 'package:multi_image_picker_view/multi_image_picker_view.dart';
 import 'package:path/path.dart' hide context;
+import 'package:permission_handler/permission_handler.dart';
 
 import '../app/config.dart';
 import '../constants/constants.dart';
@@ -94,9 +94,15 @@ class _HomePageState extends State<HomePage>
   @override
   Widget build(BuildContext context) {
     final t = Translations.of(context);
+    final bottom = MediaQuery.paddingOf(context).bottom;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final appName = t.appName(flavor: AppConfig.shared.flavor);
-    const padding = EdgeInsets.symmetric(horizontal: paddingSize, vertical: 20);
+    final padding = EdgeInsets.fromLTRB(
+      paddingSize,
+      20,
+      paddingSize,
+      bottom + 20,
+    );
 
     Widget child = Scaffold(
       appBar: isMobile
@@ -505,7 +511,7 @@ class _HomePageState extends State<HomePage>
         );
 
         if (result == true) {
-          await AppSettings.openAppSettings().whenComplete(NavigatorUtil.pop);
+          await openAppSettings().whenComplete(NavigatorUtil.pop);
         }
         return;
       }
@@ -791,7 +797,7 @@ class _HomePageState extends State<HomePage>
       );
 
       if (result == true) {
-        await AppSettings.openAppSettings().whenComplete(NavigatorUtil.pop);
+        await openAppSettings().whenComplete(NavigatorUtil.pop);
       }
 
       return [];

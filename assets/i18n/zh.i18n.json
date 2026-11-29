@@ -46,6 +46,23 @@
     "changelog": "变更日志",
     "thirdPartyLicense": "第三方许可证"
   },
+  "donatePage": {
+    "title": "支持开发者",
+    "description": "如果你喜欢 $appName，欢迎捐赠支持。每一份心意都会帮助应用变得更好。",
+    "tiers(map)": {
+      "0": "一点心意",
+      "5": "请我喝杯咖啡",
+      "10": "大力支持",
+      "20": "超级支持"
+    },
+    "restore": "恢复购买",
+    "purchasing": "处理中...",
+    "purchaseSuccess": "感谢你的慷慨支持！",
+    "purchaseCanceled": "已取消购买。",
+    "purchaseError": "购买失败，请稍后再试。",
+    "notAvailable": "当前设备不支持应用内购买。",
+    "noProducts": "暂时没有可用的捐赠项目。"
+  },
   "colors": {
     "white": "白色",
     "grey": "灰色",
