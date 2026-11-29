@@ -14,7 +14,7 @@ if(DEFINED FLUTTER_APP_FLAVOR)
     endif()
 else()
     set(RUNNER_APP_ICON "free.ico")
-    set(WINDOW_TITLE "PicGuard")
+    set(WINDOW_TITLE "${BINARY_NAME}")
 endif()
 
 configure_file(
