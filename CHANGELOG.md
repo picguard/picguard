@@ -1,6 +1,6 @@
 # Changelog
 
-## 6.0.0.501
+## 6.0.0.502
 
 1. Update flutter to 3.50.1
 2. fix: remove `app_settings`
