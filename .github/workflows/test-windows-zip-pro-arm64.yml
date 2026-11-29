@@ -64,7 +64,7 @@ jobs:
           $env:FLUTTER_WINDOWS_PLATFORM = "$env:Platform"
           fastforge package `
             --skip-clean `
-            --flutter-build-args "dart-define-from-file=.env,target=lib/main_pro.dart" `
+            --flutter-build-args "dart-define-from-file=.env,target=lib/main_pro.dart,flavor=pro" `
             --platform windows `
             --targets zip `
             --artifact-name "{{name}}-pro-{{build_name}}.{{build_number}}-{{platform}}-portable-$env:Platform.{{ext}}"

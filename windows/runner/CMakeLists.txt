@@ -1,6 +1,33 @@
 cmake_minimum_required(VERSION 3.14)
 project(runner LANGUAGES CXX)
 
+# Flavor-specific resources (icon and window title), driven by FLUTTER_APP_FLAVOR
+# which the Flutter tool exposes in the generated CMake config when --flavor is
+# passed. The executable name is intentionally left unchanged across flavors.
+if(DEFINED FLUTTER_APP_FLAVOR)
+    if(FLUTTER_APP_FLAVOR STREQUAL "free")
+        set(RUNNER_APP_ICON "free.ico")
+        set(WINDOW_TITLE "PicGuard")
+    elseif(FLUTTER_APP_FLAVOR STREQUAL "pro")
+        set(RUNNER_APP_ICON "pro.ico")
+        set(WINDOW_TITLE "PicGuard Pro")
+    endif()
+else()
+    set(RUNNER_APP_ICON "free.ico")
+    set(WINDOW_TITLE "PicGuard")
+endif()
+
+configure_file(
+    "${CMAKE_CURRENT_SOURCE_DIR}/Runner.rc.in"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Runner.rc"
+    @ONLY
+)
+configure_file(
+    "${CMAKE_CURRENT_SOURCE_DIR}/main.cpp.in"
+    "${CMAKE_CURRENT_SOURCE_DIR}/main.cpp"
+    @ONLY
+)
+
 # Define the application target. To change its name, change BINARY_NAME in the
 # top-level CMakeLists.txt, not the value here, or `flutter run` will no longer
 # work.

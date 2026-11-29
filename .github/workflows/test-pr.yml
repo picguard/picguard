@@ -174,7 +174,7 @@ jobs:
       - name: Build flutter
         run: |
           $env:SENTRY_NATIVE_BACKEND = "breakpad"
-          flutter build windows --target lib/main_free.dart
+          flutter build windows --target lib/main_free.dart --flavor free
 
   web:
     name: Create web (free)

@@ -3161,7 +3161,7 @@ jobs:
           $env:SENTRY_NATIVE_BACKEND = "breakpad"
           fastforge package `
             --skip-clean `
-            --flutter-build-args "dart-define-from-file=.env,target=lib/main_free.dart" `
+            --flutter-build-args "dart-define-from-file=.env,target=lib/main_free.dart,flavor=free" `
             --platform windows `
             --targets exe `
             --artifact-name "{{name}}-$env:RELEASE-{{platform}}-setup-$env:Platform.{{ext}}"
@@ -3306,7 +3306,7 @@ jobs:
           $env:FLUTTER_WINDOWS_PLATFORM = "$env:Platform"
           fastforge package `
             --skip-clean `
-            --flutter-build-args "dart-define-from-file=.env,target=lib/main_free.dart" `
+            --flutter-build-args "dart-define-from-file=.env,target=lib/main_free.dart,flavor=free" `
             --platform windows `
             --targets exe `
             --artifact-name "{{name}}-$env:RELEASE-{{platform}}-setup-$env:Platform.{{ext}}"
@@ -3440,7 +3440,7 @@ jobs:
           $env:SENTRY_NATIVE_BACKEND = "breakpad"
           fastforge package `
             --skip-clean `
-            --flutter-build-args "dart-define-from-file=.env,target=lib/main_pro.dart" `
+            --flutter-build-args "dart-define-from-file=.env,target=lib/main_pro.dart,flavor=pro" `
             --platform windows `
             --targets exe `
             --artifact-name "{{name}}-pro-$env:RELEASE-{{platform}}-setup-$env:Platform.{{ext}}"
@@ -3591,7 +3591,7 @@ jobs:
           $env:FLUTTER_WINDOWS_PLATFORM = "$env:Platform"
           fastforge package `
             --skip-clean `
-            --flutter-build-args "dart-define-from-file=.env,target=lib/main_pro.dart" `
+            --flutter-build-args "dart-define-from-file=.env,target=lib/main_pro.dart,flavor=pro" `
             --platform windows `
             --targets exe `
             --artifact-name "{{name}}-pro-$env:RELEASE-{{platform}}-setup-$env:Platform.{{ext}}"
@@ -3698,7 +3698,7 @@ jobs:
       - name: Build windows
         run: |
           $env:SENTRY_NATIVE_BACKEND = "breakpad"
-          flutter build windows --dart-define-from-file=.env --target lib/main_free.dart
+          flutter build windows --dart-define-from-file=.env --target lib/main_free.dart --flavor free
 
       - name: Add MSBuild to PATH
         uses: microsoft/setup-msbuild@v3
@@ -3826,7 +3826,7 @@ jobs:
         run: |
           $env:SENTRY_NATIVE_BACKEND = "breakpad"
           $env:FLUTTER_WINDOWS_PLATFORM = "$env:Platform"
-          flutter build windows --dart-define-from-file=.env --target lib/main_free.dart
+          flutter build windows --dart-define-from-file=.env --target lib/main_free.dart --flavor free
 
       - name: Add MSBuild to PATH
         uses: microsoft/setup-msbuild@v3
@@ -3953,7 +3953,7 @@ jobs:
       - name: Build windows
         run: |
           $env:SENTRY_NATIVE_BACKEND = "breakpad"
-          flutter build windows --dart-define-from-file=.env --target lib/main_pro.dart
+          flutter build windows --dart-define-from-file=.env --target lib/main_pro.dart --flavor pro
 
       - name: Add MSBuild to PATH
         uses: microsoft/setup-msbuild@v3
@@ -4086,7 +4086,7 @@ jobs:
         run: |
           $env:SENTRY_NATIVE_BACKEND = "breakpad"
           $env:FLUTTER_WINDOWS_PLATFORM = "$env:Platform"
-          flutter build windows --dart-define-from-file=.env --target lib/main_pro.dart
+          flutter build windows --dart-define-from-file=.env --target lib/main_pro.dart --flavor pro
 
       - name: Add MSBuild to PATH
         uses: microsoft/setup-msbuild@v3
@@ -4235,7 +4235,7 @@ jobs:
           $env:SENTRY_NATIVE_BACKEND = "breakpad"
           fastforge package `
             --skip-clean `
-            --flutter-build-args "dart-define-from-file=.env,target=lib/main_free.dart" `
+            --flutter-build-args "dart-define-from-file=.env,target=lib/main_free.dart,flavor=free" `
             --platform windows `
             --targets msix `
             --artifact-name "{{name}}-$env:RELEASE-{{platform}}-$env:Platform.{{ext}}"
@@ -4366,7 +4366,7 @@ jobs:
           $env:FLUTTER_WINDOWS_PLATFORM = "$env:Platform"
           fastforge package `
             --skip-clean `
-            --flutter-build-args "dart-define-from-file=.env,target=lib/main_free.dart" `
+            --flutter-build-args "dart-define-from-file=.env,target=lib/main_free.dart,flavor=free" `
             --platform windows `
             --targets msix `
             --artifact-name "{{name}}-$env:RELEASE-{{platform}}-$env:Platform.{{ext}}"
@@ -4497,7 +4497,7 @@ jobs:
           $env:SENTRY_NATIVE_BACKEND = "breakpad"
           fastforge package `
             --skip-clean `
-            --flutter-build-args "dart-define-from-file=.env,target=lib/main_pro.dart" `
+            --flutter-build-args "dart-define-from-file=.env,target=lib/main_pro.dart,flavor=pro" `
             --platform windows `
             --targets msix `
             --artifact-name "{{name}}-pro-$env:RELEASE-{{platform}}-$env:Platform.{{ext}}"
@@ -4634,7 +4634,7 @@ jobs:
           $env:FLUTTER_WINDOWS_PLATFORM = "$env:Platform"
           fastforge package `
             --skip-clean `
-            --flutter-build-args "dart-define-from-file=.env,target=lib/main_pro.dart" `
+            --flutter-build-args "dart-define-from-file=.env,target=lib/main_pro.dart,flavor=pro" `
             --platform windows `
             --targets msix `
             --artifact-name "{{name}}-pro-$env:RELEASE-{{platform}}-$env:Platform.{{ext}}"
@@ -4723,7 +4723,7 @@ jobs:
           $env:SENTRY_NATIVE_BACKEND = "breakpad"
           fastforge package `
             --skip-clean `
-            --flutter-build-args "dart-define-from-file=.env,target=lib/main_free.dart" `
+            --flutter-build-args "dart-define-from-file=.env,target=lib/main_free.dart,flavor=free" `
             --platform windows `
             --targets zip `
             --artifact-name "{{name}}-$env:RELEASE-{{platform}}-portable-$env:Platform.{{ext}}"
@@ -4805,7 +4805,7 @@ jobs:
           $env:FLUTTER_WINDOWS_PLATFORM = "$env:Platform"
           fastforge package `
             --skip-clean `
-            --flutter-build-args "dart-define-from-file=.env,target=lib/main_free.dart" `
+            --flutter-build-args "dart-define-from-file=.env,target=lib/main_free.dart,flavor=free" `
             --platform windows `
             --targets zip `
             --artifact-name "{{name}}-$env:RELEASE-{{platform}}-portable-$env:Platform.{{ext}}"
@@ -4890,7 +4890,7 @@ jobs:
           $env:SENTRY_NATIVE_BACKEND = "breakpad"
           fastforge package `
             --skip-clean `
-            --flutter-build-args "dart-define-from-file=.env,target=lib/main_pro.dart" `
+            --flutter-build-args "dart-define-from-file=.env,target=lib/main_pro.dart,flavor=pro" `
             --platform windows `
             --targets zip `
             --artifact-name "{{name}}-pro-$env:RELEASE-{{platform}}-portable-$env:Platform.{{ext}}"
@@ -4981,7 +4981,7 @@ jobs:
           $env:FLUTTER_WINDOWS_PLATFORM = "$env:Platform"
           fastforge package `
             --skip-clean `
-            --flutter-build-args "dart-define-from-file=.env,target=lib/main_pro.dart" `
+            --flutter-build-args "dart-define-from-file=.env,target=lib/main_pro.dart,flavor=pro" `
             --platform windows `
             --targets zip `
             --artifact-name "{{name}}-pro-$env:RELEASE-{{platform}}-portable-$env:Platform.{{ext}}"

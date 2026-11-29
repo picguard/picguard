@@ -90,7 +90,7 @@ jobs:
         run: |
           $env:SENTRY_NATIVE_BACKEND = "breakpad"
           $env:FLUTTER_WINDOWS_PLATFORM = "$env:Platform"
-          flutter build windows --dart-define-from-file=.env --target lib/main_free.dart
+          flutter build windows --dart-define-from-file=.env --target lib/main_free.dart --flavor free
 
       - name: Add MSBuild to PATH
         uses: microsoft/setup-msbuild@v3

@@ -52,7 +52,7 @@ END
 
 // Icon with lowest ID value placed first to ensure application icon
 // remains consistent on all systems.
-IDI_APP_ICON            ICON                    "resources\\app_icon.ico"
+IDI_APP_ICON            ICON                    "resources\\@RUNNER_APP_ICON@"
 
 
 /////////////////////////////////////////////////////////////////////////////
@@ -92,10 +92,10 @@ BEGIN
             VALUE "CompanyName", "Qiazo" "\0"
             VALUE "FileDescription", "Your pictures, your signature." "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "PicGuard" "\0"
+            VALUE "InternalName", "@WINDOW_TITLE@" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2023 Qiazo. All Rights Reserved." "\0"
-            VALUE "OriginalFilename", "PicGuard.exe" "\0"
-            VALUE "ProductName", "PicGuard" "\0"
+            VALUE "OriginalFilename", "@WINDOW_TITLE@.exe" "\0"
+            VALUE "ProductName", "@WINDOW_TITLE@" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END
