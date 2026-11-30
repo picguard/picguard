@@ -116,7 +116,7 @@
 
 ## 5.1.0
 
-1. fix: Moved to Qiazo
+1. fix: Moved to Insco
 2. chore(deps): update deps
 3. Update flutter to 3.38.4
 
