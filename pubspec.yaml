@@ -43,7 +43,7 @@ dependencies:
   image_picker: ^1.2.4
   in_app_purchase: ^3.3.1
   keyboard_dismisser: ^3.0.0
-  material_ui: ^1.11.1
+  material_ui: ^1.12.0
   menu_bar: ^1.0.0
   multi_image_picker_view: ^3.0.0
   package_info_plus: ^10.2.2
