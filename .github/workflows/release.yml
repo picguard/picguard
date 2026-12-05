@@ -530,7 +530,7 @@ jobs:
 
   ios-free:
     name: Create ios (free)
-    runs-on: macos-26
+    runs-on: xcode-27
     needs:
       - create-release
     steps:
@@ -643,7 +643,7 @@ jobs:
 
   ios-pro:
     name: Create ios (pro)
-    runs-on: macos-26
+    runs-on: xcode-27
     needs:
       - create-release
     steps:
@@ -756,7 +756,7 @@ jobs:
 
   macos-dmg-free:
     name: Create macos dmg (free)
-    runs-on: macos-26
+    runs-on: xcode-27
     needs:
       - create-release
     steps:
@@ -874,7 +874,7 @@ jobs:
 
   macos-dmg-pro:
     name: Create macos dmg (pro)
-    runs-on: macos-26
+    runs-on: xcode-27
     needs:
       - create-release
     steps:
@@ -992,7 +992,7 @@ jobs:
 
   macos-pkg-free:
     name: Create macos pkg (free)
-    runs-on: macos-26
+    runs-on: xcode-27
     needs:
       - create-release
     steps:
@@ -1129,7 +1129,7 @@ jobs:
 
   macos-pkg-pro:
     name: Create macos pkg (pro)
-    runs-on: macos-26
+    runs-on: xcode-27
     needs:
       - create-release
     steps:
@@ -1266,7 +1266,7 @@ jobs:
 
   macos-appstore-free:
     name: Create macos appstore (free)
-    runs-on: macos-26
+    runs-on: xcode-27
     needs:
       - create-release
     steps:
@@ -1397,7 +1397,7 @@ jobs:
 
   macos-appstore-pro:
     name: Create macos appstore (pro)
-    runs-on: macos-26
+    runs-on: xcode-27
     needs:
       - create-release
     steps:
@@ -1528,7 +1528,7 @@ jobs:
 
   macos-zip-free:
     name: Create macos zip (free)
-    runs-on: macos-26
+    runs-on: xcode-27
     needs:
       - create-release
     steps:
@@ -1655,7 +1655,7 @@ jobs:
 
   macos-zip-pro:
     name: Create macos zip (pro)
-    runs-on: macos-26
+    runs-on: xcode-27
     needs:
       - create-release
     steps:

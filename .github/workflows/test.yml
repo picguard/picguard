@@ -90,7 +90,7 @@ jobs:
 
   ios:
     name: Create ios (free)
-    runs-on: macos-26
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@v7
         with:
@@ -180,7 +180,7 @@ jobs:
 
   macos:
     name: Create macos (free)
-    runs-on: macos-26
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@v7
         with:
