@@ -1366,18 +1366,18 @@ packages:
     dependency: transitive
     description:
       name: syncfusion_flutter_core
-      sha256: "7f56deff02d596bbc83b35eb113052b4482934e8631202e98cac0354e4244e7d"
+      sha256: "959c51ff87bbcc62aa81741250e639449fdf9910cd2ee74d153b1ce613fcb908"
       url: "https://pub.dev"
     source: hosted
-    version: "35.2.13"
+    version: "35.2.15"
   syncfusion_flutter_sliders:
     dependency: "direct main"
     description:
       name: syncfusion_flutter_sliders
-      sha256: "150922023462c952948c660bd4d31745c8c35f73733cc098bde248ed4a16a1ad"
+      sha256: e015814ff81c6eb99f5f609ae091fd3f4ad5287c08880712004adfaed029b240
       url: "https://pub.dev"
     source: hosted
-    version: "35.2.13"
+    version: "35.2.15"
   synchronized:
     dependency: "direct main"
     description:
