@@ -5,7 +5,7 @@
 import 'dart:math';
 
 import 'package:flutter/gestures.dart';
-import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:in_app_purchase/in_app_purchase.dart'; // FOSS_REMOVE
 import 'package:material_ui/material_ui.dart';
 
 import 'package:about/about.dart';
@@ -23,7 +23,7 @@ import '../generated/colors.gen.dart';
 import '../i18n/i18n.g.dart';
 import '../logger/logger.dart';
 import '../models/models.dart';
-import '../pages/pages.dart';
+import '../pages/pages.dart'; // FOSS_REMOVE
 import '../types/types.dart';
 import '../widgets/widgets.dart';
 import 'navigator_util.dart';
@@ -671,6 +671,7 @@ class DialogUtil {
           icon: const Icon(Icons.favorite),
           title: Text(t.aboutPage.thirdPartyLicense),
         ),
+        /// FOSS_REMOVE START
         FutureBuilder<bool>(
           future: InAppPurchase.instance.isAvailable(),
           builder: (context, snapshot) {
@@ -687,6 +688,7 @@ class DialogUtil {
             );
           },
         ),
+        /// FOSS_REMOVE END
         ListTile(
           leading: const Icon(Icons.privacy_tip),
           title: Text(t.menus.privacy),
