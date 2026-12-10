@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.0.1.503
+
+1. ci: xcode 27
+2. fix(f-droid): clean up in-app purchase code (#763)
+3. Update flutter to 3.50.2
+
 ## 6.0.0.502
 
 1. Update flutter to 3.50.1
