@@ -22,7 +22,7 @@ permissions:
   contents: read
 
 env:
-  flutter-version: '3.50.2'
+  flutter-version: '3.50.3'
 
 jobs:
   apk:
