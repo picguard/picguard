@@ -49,6 +49,10 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Install unzip
+        shell: pwsh
+        run: choco install unzip -y --no-progress
+
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
@@ -60,7 +64,7 @@ jobs:
 
       - name: Install yq
         shell: pwsh
-        run: choco install yq --no-progress
+        run: choco install yq -y --no-progress
 
       - name: Install wix toolset
         shell: pwsh
