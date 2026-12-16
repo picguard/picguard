@@ -97,7 +97,7 @@ def make_parser():
         "-m",
         "--manufacturer",
         type=str,
-        default="Qiazo",
+        default="Insco",
         help="The app manufacturer.",
     )
     parser.add_argument(

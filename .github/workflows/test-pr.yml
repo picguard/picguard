@@ -22,7 +22,7 @@ permissions:
   contents: read
 
 env:
-  flutter-version: '3.50.1'
+  flutter-version: '3.50.3'
 
 jobs:
   apk:
@@ -59,7 +59,7 @@ jobs:
 
   ios:
     name: Create ios (free)
-    runs-on: macos-26
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@v7
         with:
@@ -84,7 +84,7 @@ jobs:
 
   macos:
     name: Create macos (free)
-    runs-on: macos-26
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@v7
         with:
@@ -152,6 +152,10 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+
+      - name: Install unzip
+        shell: pwsh
+        run: choco install unzip -y --no-progress
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2

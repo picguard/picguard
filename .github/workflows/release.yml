@@ -23,7 +23,7 @@ permissions:
 
 env:
   flutter-channel: 'stable'
-  flutter-version: '3.50.1'
+  flutter-version: '3.50.3'
 
 jobs:
   create-release:
@@ -98,6 +98,7 @@ jobs:
     needs:
       - create-release
       - apk-free
+      - apk-free-no-iap
       - apk-pro
       - aab-free
       - aab-pro
@@ -251,6 +252,98 @@ jobs:
           rm -f android/key.properties
           rm -f .env
           
+  apk-free-no-iap:
+    name: Create apk (free no-iap)
+    runs-on: ubuntu-22.04
+    needs:
+      - create-release
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v6
+        with:
+          java-version: "17.x"
+          distribution: 'temurin'
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        id: flutter-action
+        with:
+          channel: ${{ env.flutter-channel }}
+          flutter-version: ${{ env.flutter-version }}
+
+      - name: Flutter doctor -v
+        run: flutter doctor -v
+
+      - name: Remove IAP
+        run: sh ./scripts/foss-clean.sh
+
+      - name: Install Flutter dependencies
+        run: flutter pub get
+
+      - name: Remove build id
+        run: sed -i -e 's/-Wl,/-Wl,--build-id=none,/' ${{ steps.flutter-action.outputs.PUB-CACHE-PATH }}/hosted/pub.dev/jni-*/src/CMakeLists.txt
+
+      - name: Configure .env
+        run: |
+          ENV_BASE64="$([[ "$ENV" == "staging" ]] && echo "$ENV_STG_BASE64" || echo "$ENV_PROD_BASE64")"
+          echo "$ENV_BASE64" | base64 --decode > .env
+        env:
+          ENV: ${{ inputs.env }}
+          ENV_STG_BASE64: ${{ secrets.ENV_STG_BASE64 }}
+          ENV_PROD_BASE64: ${{ secrets.ENV_PROD_BASE64 }}
+
+      - name: Configure Keystore for Android
+        run: |
+          echo "$PLAY_STORE_UPLOAD_KEY" | base64 --decode > app/upload-keystore.jks
+          echo "storeFile=upload-keystore.jks" >> key.properties
+          echo "keyAlias=$KEYSTORE_KEY_ALIAS" >> key.properties
+          echo "keyPassword=$KEYSTORE_KEY_PASSWORD" >> key.properties
+          echo "storePassword=$KEYSTORE_STORE_PASSWORD" >> key.properties
+        env:
+          PLAY_STORE_UPLOAD_KEY: ${{ secrets.PLAY_STORE_UPLOAD_KEY }}
+          KEYSTORE_KEY_ALIAS: ${{ secrets.KEYSTORE_KEY_ALIAS }}
+          KEYSTORE_KEY_PASSWORD: ${{ secrets.KEYSTORE_KEY_PASSWORD }}
+          KEYSTORE_STORE_PASSWORD: ${{ secrets.KEYSTORE_STORE_PASSWORD }}
+        working-directory: android
+
+      # Build the application.
+      - name: Build apk
+        run: |
+          FLAVOR="$([[ "$ENV" == "staging" ]] && echo "freeStaging" || echo "freeProduction")"
+          flutter build apk --dart-define-from-file=.env --no-tree-shake-icons --target lib/main_free.dart --flavor $FLAVOR
+        env:
+          ENV: ${{ inputs.env }}
+
+      # Package the build.
+      - name: Copy build for Android
+        run: |
+          ls -la
+          if [[ "$ENV" == "staging" ]]; then
+            cp app-freestaging-release.apk $GITHUB_WORKSPACE/PicGuard-$RELEASE-no-iap.apk
+          else
+            cp app-freeproduction-release.apk $GITHUB_WORKSPACE/PicGuard-$RELEASE-no-iap.apk
+          fi
+        working-directory: build/app/outputs/flutter-apk
+        env:
+          ENV: ${{ inputs.env }}
+          RELEASE: ${{ needs.create-release.outputs.release }}
+
+      - name: Upload assets
+        run: gh release upload "$TAG_NAME" ./*.apk
+        env:
+          TAG_NAME: ${{ needs.create-release.outputs.tag_name }}
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Clean up
+        if: ${{ always() }}
+        run: |
+          rm -f android/app/upload-keystore.jks
+          rm -f android/key.properties
+          rm -f .env
+
   apk-pro:
     name: Create apk (pro)
     runs-on: ubuntu-22.04
@@ -530,7 +623,7 @@ jobs:
 
   ios-free:
     name: Create ios (free)
-    runs-on: macos-26
+    runs-on: xcode-27
     needs:
       - create-release
     steps:
@@ -643,7 +736,7 @@ jobs:
 
   ios-pro:
     name: Create ios (pro)
-    runs-on: macos-26
+    runs-on: xcode-27
     needs:
       - create-release
     steps:
@@ -756,7 +849,7 @@ jobs:
 
   macos-dmg-free:
     name: Create macos dmg (free)
-    runs-on: macos-26
+    runs-on: xcode-27
     needs:
       - create-release
     steps:
@@ -874,7 +967,7 @@ jobs:
 
   macos-dmg-pro:
     name: Create macos dmg (pro)
-    runs-on: macos-26
+    runs-on: xcode-27
     needs:
       - create-release
     steps:
@@ -992,7 +1085,7 @@ jobs:
 
   macos-pkg-free:
     name: Create macos pkg (free)
-    runs-on: macos-26
+    runs-on: xcode-27
     needs:
       - create-release
     steps:
@@ -1129,7 +1222,7 @@ jobs:
 
   macos-pkg-pro:
     name: Create macos pkg (pro)
-    runs-on: macos-26
+    runs-on: xcode-27
     needs:
       - create-release
     steps:
@@ -1266,7 +1359,7 @@ jobs:
 
   macos-appstore-free:
     name: Create macos appstore (free)
-    runs-on: macos-26
+    runs-on: xcode-27
     needs:
       - create-release
     steps:
@@ -1397,7 +1490,7 @@ jobs:
 
   macos-appstore-pro:
     name: Create macos appstore (pro)
-    runs-on: macos-26
+    runs-on: xcode-27
     needs:
       - create-release
     steps:
@@ -1528,7 +1621,7 @@ jobs:
 
   macos-zip-free:
     name: Create macos zip (free)
-    runs-on: macos-26
+    runs-on: xcode-27
     needs:
       - create-release
     steps:
@@ -1655,7 +1748,7 @@ jobs:
 
   macos-zip-pro:
     name: Create macos zip (pro)
-    runs-on: macos-26
+    runs-on: xcode-27
     needs:
       - create-release
     steps:
@@ -3097,6 +3190,10 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Install unzip
+        shell: pwsh
+        run: choco install unzip -y --no-progress
+
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
@@ -3128,7 +3225,7 @@ jobs:
 
       - name: Install yq
         shell: pwsh
-        run: choco install yq --no-progress
+        run: choco install yq -y --no-progress
 
       - name: Update config
         shell: pwsh
@@ -3261,7 +3358,7 @@ jobs:
 
       - name: Install yq
         shell: pwsh
-        run: choco install yq --no-progress
+        run: choco install yq -y --no-progress
 
       - name: Update config
         shell: pwsh
@@ -3370,6 +3467,10 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Install unzip
+        shell: pwsh
+        run: choco install unzip -y --no-progress
+
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
@@ -3401,7 +3502,7 @@ jobs:
 
       - name: Install yq
         shell: pwsh
-        run: choco install yq --no-progress
+        run: choco install yq -y --no-progress
 
       - name: Update config
         shell: pwsh
@@ -3540,7 +3641,7 @@ jobs:
 
       - name: Install yq
         shell: pwsh
-        run: choco install yq --no-progress
+        run: choco install yq -y --no-progress
 
       - name: Update config
         shell: pwsh
@@ -3656,6 +3757,10 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Install unzip
+        shell: pwsh
+        run: choco install unzip -y --no-progress
+
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
@@ -3667,7 +3772,7 @@ jobs:
 
       - name: Install yq
         shell: pwsh
-        run: choco install yq --no-progress
+        run: choco install yq -y --no-progress
 
       - name: Install wix toolset
         shell: pwsh
@@ -3690,7 +3795,7 @@ jobs:
 
       - name: Install yq
         shell: pwsh
-        run: choco install yq --no-progress
+        run: choco install yq -y --no-progress
 
       - name: Install Flutter dependencies
         run: flutter pub get
@@ -3794,7 +3899,7 @@ jobs:
 
       - name: Install yq
         shell: pwsh
-        run: choco install yq --no-progress
+        run: choco install yq -y --no-progress
 
       - name: Install wix toolset
         shell: pwsh
@@ -3817,7 +3922,7 @@ jobs:
 
       - name: Install yq
         shell: pwsh
-        run: choco install yq --no-progress
+        run: choco install yq -y --no-progress
 
       - name: Install Flutter dependencies
         run: flutter pub get
@@ -3906,6 +4011,10 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Install unzip
+        shell: pwsh
+        run: choco install unzip -y --no-progress
+
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
@@ -3917,7 +4026,7 @@ jobs:
 
       - name: Install yq
         shell: pwsh
-        run: choco install yq --no-progress
+        run: choco install yq -y --no-progress
 
       - name: Install wix toolset
         shell: pwsh
@@ -4049,7 +4158,7 @@ jobs:
 
       - name: Install yq
         shell: pwsh
-        run: choco install yq --no-progress
+        run: choco install yq -y --no-progress
 
       - name: Install wix toolset
         shell: pwsh
@@ -4165,6 +4274,10 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Install unzip
+        shell: pwsh
+        run: choco install unzip -y --no-progress
+
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
@@ -4189,7 +4302,7 @@ jobs:
 
       - name: Install yq
         shell: pwsh
-        run: choco install yq --no-progress
+        run: choco install yq -y --no-progress
 
       - name: Update config
         shell: pwsh
@@ -4319,7 +4432,7 @@ jobs:
 
       - name: Install yq
         shell: pwsh
-        run: choco install yq --no-progress
+        run: choco install yq -y --no-progress
 
       - name: Update config
         shell: pwsh
@@ -4421,6 +4534,10 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Install unzip
+        shell: pwsh
+        run: choco install unzip -y --no-progress
+
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
@@ -4445,7 +4562,7 @@ jobs:
 
       - name: Install yq
         shell: pwsh
-        run: choco install yq --no-progress
+        run: choco install yq -y --no-progress
 
       - name: Update config
         shell: pwsh
@@ -4581,7 +4698,7 @@ jobs:
 
       - name: Install yq
         shell: pwsh
-        run: choco install yq --no-progress
+        run: choco install yq -y --no-progress
 
       - name: Update config
         shell: pwsh
@@ -4688,6 +4805,10 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+
+      - name: Install unzip
+        shell: pwsh
+        run: choco install unzip -y --no-progress
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
@@ -4846,6 +4967,10 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+
+      - name: Install unzip
+        shell: pwsh
+        run: choco install unzip -y --no-progress
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
