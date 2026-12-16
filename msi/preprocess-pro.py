@@ -79,7 +79,7 @@ def make_parser():
         help='Connection type, e.g. "incoming", "outgoing". Default is empty, means incoming-outgoing',
     )
     parser.add_argument(
-        "--app-name", type=str, default="PicGuardPro", help="The app name."
+        "--app-name", type=str, default="PicGuard", help="The app name."
     )
     parser.add_argument(
         "--display-name", type=str, default="PicGuard Pro", help="The display name."
