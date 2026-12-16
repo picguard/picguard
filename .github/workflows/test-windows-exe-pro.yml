@@ -58,10 +58,10 @@ jobs:
           # 获取环境变量的值
           $appId = (Get-Item -Path Env:WINDOWS_EXE_APP_ID_PRO).Value
           $publisherName = (Get-Item -Path Env:WINDOWS_PUBLISHER_NAME_PRO).Value
-          $setupIconFile = "windows\runner\resources\pro.ico"
+          $env:setupIconFile = "windows\runner\resources\pro.ico"
           
           # 使用 yq 更新多个字段
-          $updatedYamlContent = echo $yamlContent | yq e ".app_id = `"$appId`" | .publisher_name = `"$publisherName`" | .display_name = `"PicGuard Pro`" | .setup_icon_file = `"$setupIconFile`"" -
+          $updatedYamlContent = echo $yamlContent | yq e ".app_id = `"$appId`" | .publisher_name = `"$publisherName`" | .display_name = `"PicGuard Pro`" | .setup_icon_file = env(setupIconFile)" -
           
           # 将更新后的内容写回文件
           Set-Content -Path $yamlFile -Value $updatedYamlContent
