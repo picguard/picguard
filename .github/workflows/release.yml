@@ -3712,7 +3712,6 @@ jobs:
         run: |
           iwr https://fastforge.dev/install.ps1 -OutFile install.ps1
           iex (Get-Content ./install.ps1 -Raw -Encoding UTF8)
-          fastforge --versioninstall.sh | sh
           fastforge --version
 
       - name: Install Flutter dependencies
