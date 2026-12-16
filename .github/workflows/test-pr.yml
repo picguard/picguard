@@ -163,9 +163,6 @@ jobs:
           channel: 'stable'
           flutter-version: ${{ env.flutter-version }}
 
-      - name: copy eula.rtf to the windows folder
-        run: Copy-Item -Path "$pwd\macos\packaging\base\eula.rtf" -Destination "$pwd\windows\LICENSE.rtf" -Force
-
       - name: Install fastforge
         shell: pwsh
         run: |

@@ -38,9 +38,6 @@ jobs:
         env:
           ENV_KEY: ${{ secrets.ENV_STG_BASE64_WINDOWS }}
 
-      - name: copy eula.rtf to the windows folder
-        run: Copy-Item -Path "$pwd\macos\packaging\base\eula.rtf" -Destination "$pwd\windows\LICENSE.rtf" -Force
-
       - name: Install Inno Setup
         run: choco install innosetup --no-progress
 
@@ -61,9 +58,10 @@ jobs:
           # 获取环境变量的值
           $appId = (Get-Item -Path Env:WINDOWS_EXE_APP_ID).Value
           $publisherName = (Get-Item -Path Env:WINDOWS_PUBLISHER_NAME).Value
+          $setupIconFile = "windows\runner\resources\free.ico"
           
           # 使用 yq 更新多个字段
-          $updatedYamlContent = echo $yamlContent | yq e ".app_id = `"$appId`" | .publisher_name = `"$publisherName`"" -
+          $updatedYamlContent = echo $yamlContent | yq e ".app_id = `"$appId`" | .publisher_name = `"$publisherName`" | .setup_icon_file = `"$setupIconFile`"" -
           
           # 将更新后的内容写回文件
           Set-Content -Path $yamlFile -Value $updatedYamlContent
