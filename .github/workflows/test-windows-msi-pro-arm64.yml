@@ -101,9 +101,13 @@ jobs:
           $bytes = echo $env:WINDOWS_CERTIFICATE_PRO | %{[Convert]::FromBase64String($_)}
           [IO.File]::WriteAllBytes("$certificatePath", $bytes)
 
+          $env:IconPath = "$pwd\windows\runner\resources\pro.ico"
+          $env:FLUTTER_BUILD_OUTPUT_DIR = "$pwd\build\windows\$env:Platform\pro\runner\Release"
+          $env:LicensePath = "$env:FLUTTER_BUILD_OUTPUT_DIR\LICENSE.rtf"
+
           pushd ./msi
 
-          python preprocess-pro.py --arp -d ../build/windows/$env:Platform/runner/Release -i ../windows/runner/resources/pro.ico -v "$env:VERSION_SHORT.$env:BUILD_NUMBER"
+          python preprocess-pro.py --arp -d ../build/windows/$env:Platform/pro/runner/Release -i ../windows/runner/resources/pro.ico -v "$env:VERSION_SHORT.$env:BUILD_NUMBER"
           msbuild picguard-pro.sln -restore -p:Configuration="$env:Configuration" -p:Platform="$env:Platform" /p:TargetVersion=Windows10
 
           $signtool = "C:\Program Files (x86)\Microsoft SDKs\ClickOnce\SignTool\signtool.exe"
