@@ -49,7 +49,9 @@ jobs:
           ENV_KEY: ${{ secrets.ENV_STG_BASE64 }}
 
       - name: Install fastforge
-        run: dart pub global activate fastforge
+        run: |
+          curl -fsSL https://fastforge.dev/install.sh | sh
+          fastforge --version
 
       - name: Update make_config.yaml
         run: rm -f "$(pwd)/linux/packaging/rpm/make_config-pro.yaml"
