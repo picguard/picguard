@@ -897,10 +897,10 @@ packages:
     dependency: "direct main"
     description:
       name: multi_image_picker_view
-      sha256: aa9f81fcbb27762193da659fde9c035a9d6f10828cf688d2fd45fdd012c884b5
+      sha256: c5ea1d9be5b2652975df23b5c1c1b5a2240c94e6a7564d80a94fcfce8575b61d
       url: "https://pub.dev"
     source: hosted
-    version: "3.0.0"
+    version: "3.0.1"
   native_toolchain_c:
     dependency: transitive
     description:
