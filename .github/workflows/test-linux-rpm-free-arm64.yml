@@ -74,7 +74,7 @@ jobs:
           export SENTRY_NATIVE_BACKEND=breakpad
           fastforge package \
             --skip-clean \
-            --flutter-build-args "dart-define-from-file=.env,target=lib/main_free.dart" \
+            --flutter-build-args "dart-define-from-file=.env,target=lib/main_free.dart,flavor=free" \
             --platform linux \
             --targets rpm \
             --artifact-name '{{name}}-{{build_name}}.{{build_number}}-{{platform}}-aarch64.{{ext}}'

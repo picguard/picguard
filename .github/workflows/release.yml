@@ -1929,7 +1929,7 @@ jobs:
           export SENTRY_NATIVE_BACKEND=breakpad
           fastforge package \
             --skip-clean \
-            --flutter-build-args "dart-define-from-file=.env,target=lib/main_free.dart" \
+            --flutter-build-args "dart-define-from-file=.env,target=lib/main_free.dart,flavor=free" \
             --platform linux \
             --targets deb \
             --artifact-name {{name}}-"$RELEASE"-{{platform}}-amd64.{{ext}}
@@ -2006,7 +2006,7 @@ jobs:
           export SENTRY_NATIVE_BACKEND=breakpad
           fastforge package \
             --skip-clean \
-            --flutter-build-args "dart-define-from-file=.env,target=lib/main_free.dart" \
+            --flutter-build-args "dart-define-from-file=.env,target=lib/main_free.dart,flavor=free" \
             --platform linux \
             --targets deb \
             --artifact-name {{name}}-"$RELEASE"-{{platform}}-aarch64.{{ext}}
@@ -2068,11 +2068,6 @@ jobs:
           ENV_STG_BASE64: ${{ secrets.ENV_STG_BASE64 }}
           ENV_PROD_BASE64: ${{ secrets.ENV_PROD_BASE64 }}
 
-      - name: Copy files to the linux folder
-        run: |
-          cp "$(pwd)/linux/pro/CMakeLists.txt" "$(pwd)/linux/CMakeLists.txt"
-          cp "$(pwd)/linux/pro/my_application.cc" "$(pwd)/linux/runner/my_application.cc"
-
       - name: Update make_config.yaml
         run: |
           rm -f "$(pwd)/linux/packaging/deb/make_config.yaml"
@@ -2091,7 +2086,7 @@ jobs:
           export SENTRY_NATIVE_BACKEND=breakpad
           fastforge package \
             --skip-clean \
-            --flutter-build-args "dart-define-from-file=.env,target=lib/main_pro.dart" \
+            --flutter-build-args "dart-define-from-file=.env,target=lib/main_pro.dart,flavor=pro" \
             --platform linux \
             --targets deb \
             --artifact-name {{name}}-pro-"$RELEASE"-{{platform}}-amd64.{{ext}}
@@ -2152,11 +2147,6 @@ jobs:
           ENV_STG_BASE64: ${{ secrets.ENV_STG_BASE64 }}
           ENV_PROD_BASE64: ${{ secrets.ENV_PROD_BASE64 }}
 
-      - name: Copy files to the linux folder
-        run: |
-          cp "$(pwd)/linux/pro/CMakeLists.txt" "$(pwd)/linux/CMakeLists.txt"
-          cp "$(pwd)/linux/pro/my_application.cc" "$(pwd)/linux/runner/my_application.cc"
-
       - name: Update make_config.yaml
         run: |
           rm -f "$(pwd)/linux/packaging/deb/make_config.yaml"
@@ -2175,7 +2165,7 @@ jobs:
           export SENTRY_NATIVE_BACKEND=breakpad
           fastforge package \
             --skip-clean \
-            --flutter-build-args "dart-define-from-file=.env,target=lib/main_pro.dart" \
+            --flutter-build-args "dart-define-from-file=.env,target=lib/main_pro.dart,flavor=pro" \
             --platform linux \
             --targets deb \
             --artifact-name {{name}}-pro-"$RELEASE"-{{platform}}-aarch64.{{ext}}
@@ -2258,7 +2248,7 @@ jobs:
           export SENTRY_NATIVE_BACKEND=breakpad
           fastforge package \
             --skip-clean \
-            --flutter-build-args "dart-define-from-file=.env,target=lib/main_free.dart" \
+            --flutter-build-args "dart-define-from-file=.env,target=lib/main_free.dart,flavor=free" \
             --platform linux \
             --targets rpm \
             --artifact-name {{name}}-"$RELEASE"-{{platform}}-amd64.{{ext}}
@@ -2352,7 +2342,7 @@ jobs:
           export SENTRY_NATIVE_BACKEND=breakpad
           fastforge package \
             --skip-clean \
-            --flutter-build-args "dart-define-from-file=.env,target=lib/main_free.dart" \
+            --flutter-build-args "dart-define-from-file=.env,target=lib/main_free.dart,flavor=free" \
             --platform linux \
             --targets rpm \
             --artifact-name {{name}}-"$RELEASE"-{{platform}}-aarch64.{{ext}}
@@ -2419,11 +2409,6 @@ jobs:
           ENV_STG_BASE64: ${{ secrets.ENV_STG_BASE64 }}
           ENV_PROD_BASE64: ${{ secrets.ENV_PROD_BASE64 }}
 
-      - name: Copy files to the linux folder
-        run: |
-          cp "$(pwd)/linux/pro/CMakeLists.txt" "$(pwd)/linux/CMakeLists.txt"
-          cp "$(pwd)/linux/pro/my_application.cc" "$(pwd)/linux/runner/my_application.cc"
-
       - name: Update make_config.yaml
         run: |
           rm -f "$(pwd)/linux/packaging/rpm/make_config.yaml"
@@ -2442,7 +2427,7 @@ jobs:
           export SENTRY_NATIVE_BACKEND=breakpad
           fastforge package \
             --skip-clean \
-            --flutter-build-args "dart-define-from-file=.env,target=lib/main_pro.dart" \
+            --flutter-build-args "dart-define-from-file=.env,target=lib/main_pro.dart,flavor=pro" \
             --platform linux \
             --targets rpm \
             --artifact-name {{name}}-pro-"$RELEASE"-{{platform}}-amd64.{{ext}}
@@ -2509,11 +2494,6 @@ jobs:
           ENV_STG_BASE64: ${{ secrets.ENV_STG_BASE64 }}
           ENV_PROD_BASE64: ${{ secrets.ENV_PROD_BASE64 }}
 
-      - name: Copy files to the linux folder
-        run: |
-          cp "$(pwd)/linux/pro/CMakeLists.txt" "$(pwd)/linux/CMakeLists.txt"
-          cp "$(pwd)/linux/pro/my_application.cc" "$(pwd)/linux/runner/my_application.cc"
-
       - name: Install yq
         run: |
           if ! command -v yq >/dev/null 2>&1; then
@@ -2542,7 +2522,7 @@ jobs:
           export SENTRY_NATIVE_BACKEND=breakpad
           fastforge package \
             --skip-clean \
-            --flutter-build-args "dart-define-from-file=.env,target=lib/main_pro.dart" \
+            --flutter-build-args "dart-define-from-file=.env,target=lib/main_pro.dart,flavor=pro" \
             --platform linux \
             --targets rpm \
             --artifact-name {{name}}-pro-"$RELEASE"-{{platform}}-aarch64.{{ext}}
@@ -2755,11 +2735,6 @@ jobs:
           ENV_STG_BASE64: ${{ secrets.ENV_STG_BASE64 }}
           ENV_PROD_BASE64: ${{ secrets.ENV_PROD_BASE64 }}
 
-      - name: Copy files to the linux folder
-        run: |
-          cp "$(pwd)/linux/pro/CMakeLists.txt" "$(pwd)/linux/CMakeLists.txt"
-          cp "$(pwd)/linux/pro/my_application.cc" "$(pwd)/linux/runner/my_application.cc"
-
       - name: Remove unused files
         run: |
           rm -f "$(pwd)/snap/gui/picguard.desktop" "$(pwd)/snap/gui/picguard.png"
@@ -2836,11 +2811,6 @@ jobs:
           ENV: ${{ inputs.env }}
           ENV_STG_BASE64: ${{ secrets.ENV_STG_BASE64 }}
           ENV_PROD_BASE64: ${{ secrets.ENV_PROD_BASE64 }}
-
-      - name: Copy files to the linux folder
-        run: |
-          cp "$(pwd)/linux/pro/CMakeLists.txt" "$(pwd)/linux/CMakeLists.txt"
-          cp "$(pwd)/linux/pro/my_application.cc" "$(pwd)/linux/runner/my_application.cc"
 
       - name: Remove unused files
         run: |
@@ -2946,14 +2916,14 @@ jobs:
       - name: Build flutter
         run: |
           export SENTRY_NATIVE_BACKEND=breakpad
-          flutter build linux --dart-define-from-file=.env --target lib/main_free.dart
+          flutter build linux --dart-define-from-file=.env --target lib/main_free.dart --flavor free
 
       - name: Build tar
         run: |
           archiveName="picguard-"$RELEASE"-linux-amd64.tar.gz"
           tar -czaf $archiveName ./*
           mv $archiveName $GITHUB_WORKSPACE/
-        working-directory: build/linux/x64/release/bundle
+        working-directory: build/linux/x64/free/release/bundle
         env:
           RELEASE: ${{ needs.create-release.outputs.release }}
 
@@ -3017,14 +2987,14 @@ jobs:
       - name: Build app
         run: |
           export SENTRY_NATIVE_BACKEND=breakpad
-          flutter build linux --dart-define-from-file=.env --target lib/main_free.dart
+          flutter build linux --dart-define-from-file=.env --target lib/main_free.dart --flavor free
 
       - name: Build tar
         run: |
           archiveName="picguard-"$RELEASE"-linux-aarch64.tar.gz"
           tar -czaf $archiveName ./*
           mv $archiveName $GITHUB_WORKSPACE/
-        working-directory: build/linux/arm64/release/bundle
+        working-directory: build/linux/arm64/free/release/bundle
         env:
           RELEASE: ${{ needs.create-release.outputs.release }}
 
@@ -3085,22 +3055,17 @@ jobs:
           ENV_STG_BASE64: ${{ secrets.ENV_STG_BASE64 }}
           ENV_PROD_BASE64: ${{ secrets.ENV_PROD_BASE64 }}
 
-      - name: Copy files to the linux folder
-        run: |
-          cp "$(pwd)/linux/pro/CMakeLists.txt" "$(pwd)/linux/CMakeLists.txt"
-          cp "$(pwd)/linux/pro/my_application.cc" "$(pwd)/linux/runner/my_application.cc"
-
       - name: Build flutter
         run: |
           export SENTRY_NATIVE_BACKEND=breakpad
-          flutter build linux --dart-define-from-file=.env --target lib/main_pro.dart
+          flutter build linux --dart-define-from-file=.env --target lib/main_pro.dart --flavor pro
 
       - name: Build tar
         run: |
           archiveName="picguard-pro-"$RELEASE"-linux-amd64.tar.gz"
           tar -czaf $archiveName ./*
           mv $archiveName $GITHUB_WORKSPACE/
-        working-directory: build/linux/x64/release/bundle
+        working-directory: build/linux/x64/pro/release/bundle
         env:
           RELEASE: ${{ needs.create-release.outputs.release }}
 
@@ -3161,22 +3126,17 @@ jobs:
           ENV_STG_BASE64: ${{ secrets.ENV_STG_BASE64 }}
           ENV_PROD_BASE64: ${{ secrets.ENV_PROD_BASE64 }}
 
-      - name: Copy files to the linux folder
-        run: |
-          cp "$(pwd)/linux/pro/CMakeLists.txt" "$(pwd)/linux/CMakeLists.txt"
-          cp "$(pwd)/linux/pro/my_application.cc" "$(pwd)/linux/runner/my_application.cc"
-
       - name: Build app
         run: |
           export SENTRY_NATIVE_BACKEND=breakpad
-          flutter build linux --dart-define-from-file=.env --target lib/main_pro.dart
+          flutter build linux --dart-define-from-file=.env --target lib/main_pro.dart --flavor pro
 
       - name: Build tar
         run: |
           archiveName="picguard-pro-"$RELEASE"-linux-aarch64.tar.gz"
           tar -czaf $archiveName ./*
           mv $archiveName $GITHUB_WORKSPACE/
-        working-directory: build/linux/arm64/release/bundle
+        working-directory: build/linux/arm64/pro/release/bundle
         env:
           RELEASE: ${{ needs.create-release.outputs.release }}
 

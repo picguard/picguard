@@ -48,7 +48,7 @@ jobs:
       - name: Build app
         run: |
           export SENTRY_NATIVE_BACKEND=breakpad
-          flutter build linux --dart-define-from-file=.env --target lib/main_free.dart
+          flutter build linux --dart-define-from-file=.env --target lib/main_free.dart --flavor free
 
       - name: Install yq
         run: |
@@ -81,7 +81,7 @@ jobs:
           archiveName="picguard-"$VERSION_SHORT.$BUILD_NUMBER"-linux-aarch64.tar.gz"
           tar -czaf $archiveName ./*
           mv $archiveName "$GITHUB_WORKSPACE/"
-        working-directory: build/linux/arm64/release/bundle
+        working-directory: build/linux/arm64/free/release/bundle
         env:
           VERSION_SHORT: ${{ steps.version_step.outputs.version_short }}
           BUILD_NUMBER: ${{ steps.version_step.outputs.build_number }}

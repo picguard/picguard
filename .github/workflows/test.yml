@@ -321,7 +321,7 @@ jobs:
       - name: Build flutter
         run: |
           export SENTRY_NATIVE_BACKEND=breakpad
-          flutter build linux --dart-define-from-file=.env --target lib/main_free.dart
+          flutter build linux --dart-define-from-file=.env --target lib/main_free.dart --flavor free
 
       - name: Build tar
         run: |
@@ -329,7 +329,7 @@ jobs:
           VERSION=$(yq '.version' pubspec.yaml)
           echo "$VERSION"
           archiveName="picguard_"$VERSION".tar.gz"
-          cd build/linux/x64/release/bundle
+          cd build/linux/x64/free/release/bundle
           tar -czaf $archiveName ./*
           mv $archiveName "$baseDir/"
 

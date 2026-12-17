@@ -52,6 +52,14 @@ endfunction()
 set(FLUTTER_MANAGED_DIR "${CMAKE_CURRENT_SOURCE_DIR}/flutter")
 add_subdirectory(${FLUTTER_MANAGED_DIR})
 
+if(DEFINED FLUTTER_APP_FLAVOR)
+  if(FLUTTER_APP_FLAVOR STREQUAL "free")
+    set(APPLICATION_ID "com.kjxbyz.PicGuard")
+  elseif(FLUTTER_APP_FLAVOR STREQUAL "pro")
+    set(APPLICATION_ID "com.kjxbyz.PicGuardPro")
+  endif()
+endif()
+
 # System-level dependencies.
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(GTK REQUIRED IMPORTED_TARGET gtk+-3.0)
