@@ -125,12 +125,25 @@ else()
     message(FATAL_ERROR "Unknown architecture type: ${TARGET_ARCH}")
 endif()
 
+# Flavor-specific resources (icon and window title), driven by FLUTTER_APP_FLAVOR
+# which the Flutter tool exposes in the generated CMake config when --flavor is
+# passed. The executable name is intentionally left unchanged across flavors.
+if(DEFINED FLUTTER_APP_FLAVOR)
+    if(FLUTTER_APP_FLAVOR STREQUAL "free")
+        set(LICENSE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/licenses/free")
+    elseif(FLUTTER_APP_FLAVOR STREQUAL "pro")
+        set(LICENSE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/licenses/pro")
+    endif()
+else()
+    set(LICENSE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/licenses/free")
+endif()
+
 # https://github.com/flutter/flutter/issues/131163
 # Copy main flutter dlls from [https://docs.flutter.dev/platform-integration/windows/building]
 # to the same folder where app's executable is located. Remove dlls from their original source path
 # after copying.
 set(SOURCE_FILES
-  "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE.rtf"
+  "${LICENSE_DIR}/LICENSE.rtf"
   "${DLL_DIR}/msvcp140.dll"
   "${DLL_DIR}/vcruntime140.dll"
   "${DLL_DIR}/vcruntime140_1.dll"

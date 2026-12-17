@@ -367,9 +367,6 @@ jobs:
         env:
           ENV_KEY: ${{ secrets.ENV_STG_BASE64_WINDOWS }}
 
-      - name: copy eula.rtf to the windows folder
-        run: Copy-Item -Path "$pwd\macos\packaging\base\eula.rtf" -Destination "$pwd\windows\LICENSE.rtf" -Force
-
       - name: Install fastforge
         shell: pwsh
         run: |
@@ -387,7 +384,7 @@ jobs:
         run: |
           $env:SENTRY_NATIVE_BACKEND = "breakpad"
           fastforge package `
-            --flutter-build-args "dart-define-from-file=.env,target=lib/main_free.dart" `
+            --flutter-build-args "dart-define-from-file=.env,target=lib/main_free.dart,flavor=free" `
             --platform windows `
             --targets zip `
             --artifact-name "{{name}}-{{build_name}}+{{build_number}}.{{ext}}"

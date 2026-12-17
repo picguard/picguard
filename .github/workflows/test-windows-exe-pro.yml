@@ -38,9 +38,6 @@ jobs:
         env:
           ENV_KEY: ${{ secrets.ENV_STG_BASE64_WINDOWS }}
 
-      - name: copy eula-pro.rtf to the windows folder
-        run: Copy-Item -Path "$pwd\macos\packaging\base\eula-pro.rtf" -Destination "$pwd\windows\LICENSE.rtf" -Force
-
       - name: Install Inno Setup
         run: choco install innosetup --no-progress
 
@@ -55,21 +52,16 @@ jobs:
       - name: Update config
         shell: pwsh
         run: |
-          Copy-Item -Path "$pwd\windows\pro\CMakeLists.txt" -Destination "$pwd\windows\CMakeLists.txt" -Force
-          Copy-Item -Path "$pwd\windows\pro\main.cpp" -Destination "$pwd\windows\runner\main.cpp" -Force
-          Copy-Item -Path "$pwd\windows\pro\Runner.rc" -Destination "$pwd\windows\runner\Runner.rc" -Force
-          Copy-Item -Path "$pwd\windows\pro\app_icon.ico" -Destination "$pwd\windows\runner\resources\app_icon.ico" -Force
-          Copy-Item -Path "$pwd\windows\pro\LICENSE.rtf" -Destination "$pwd\windows\LICENSE.rtf" -Force
-          
           $yamlFile = ".\windows\packaging\exe\make_config.yaml"
           $yamlContent = Get-Content -Raw -Path $yamlFile
           
           # 获取环境变量的值
           $appId = (Get-Item -Path Env:WINDOWS_EXE_APP_ID_PRO).Value
           $publisherName = (Get-Item -Path Env:WINDOWS_PUBLISHER_NAME_PRO).Value
+          $env:setupIconFile = "windows\runner\resources\pro.ico"
           
           # 使用 yq 更新多个字段
-          $updatedYamlContent = echo $yamlContent | yq e ".app_id = `"$appId`" | .publisher_name = `"$publisherName`" | .display_name = `"PicGuard Pro`"" -
+          $updatedYamlContent = echo $yamlContent | yq e ".app_id = `"$appId`" | .publisher_name = `"$publisherName`" | .display_name = `"PicGuard Pro`" | .setup_icon_file = env(setupIconFile)" -
           
           # 将更新后的内容写回文件
           Set-Content -Path $yamlFile -Value $updatedYamlContent
@@ -93,7 +85,7 @@ jobs:
           $env:SENTRY_NATIVE_BACKEND = "breakpad"
           fastforge package `
             --skip-clean `
-            --flutter-build-args "dart-define-from-file=.env,target=lib/main_pro.dart" `
+            --flutter-build-args "dart-define-from-file=.env,target=lib/main_pro.dart,flavor=pro" `
             --platform windows `
             --targets exe `
             --artifact-name "{{name}}-pro-{{build_name}}.{{build_number}}-{{platform}}-setup-$env:Platform.{{ext}}"
