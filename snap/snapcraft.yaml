@@ -65,6 +65,7 @@ parts:
       - FLUTTER_REPO: https://github.com/flutter/flutter.git
       - FLUTTER_VERSION: 3.50.3
       - FLUTTER_TARGET: lib/main_free.dart
+      - FLUTTER_FLAVOR: free
     override-build: |
       set -eux
 
@@ -97,5 +98,5 @@ parts:
       flutter pub get
 
       export SENTRY_NATIVE_BACKEND=breakpad
-      flutter build linux --release --dart-define-from-file=.env --target $FLUTTER_TARGET
-      cp -r build/linux/*/release/bundle/* $CRAFT_PART_INSTALL/
+      flutter build linux --release --dart-define-from-file=.env --target $FLUTTER_TARGET --flavor $FLUTTER_FLAVOR
+      cp -r build/linux/*/$FLUTTER_FLAVOR/release/bundle/* $CRAFT_PART_INSTALL/

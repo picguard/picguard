@@ -27,7 +27,7 @@ slots:
     name: com.kjxbyz.PicGuardPro # adjust accordingly to your app name and
 apps:
   picguard-pro:
-    command: picguard-pro
+    command: picguard
     extensions: [gnome] # gnome includes the libraries required by flutter
     plugs:
       - network
@@ -65,6 +65,7 @@ parts:
       - FLUTTER_REPO: https://github.com/flutter/flutter.git
       - FLUTTER_VERSION: 3.50.3
       - FLUTTER_TARGET: lib/main_pro.dart
+      - FLUTTER_FLAVOR: pro
     override-build: |
       set -eux
 
@@ -95,11 +96,8 @@ parts:
       flutter doctor -v
       flutter precache --linux
       
-      cp "$(pwd)/linux/pro/CMakeLists.txt" "$(pwd)/linux/CMakeLists.txt"
-      cp "$(pwd)/linux/pro/my_application.cc" "$(pwd)/linux/runner/my_application.cc"
-      
       flutter pub get
       
       export SENTRY_NATIVE_BACKEND=breakpad
-      flutter build linux --release --dart-define-from-file=.env --target $FLUTTER_TARGET
-      cp -r build/linux/*/release/bundle/* $CRAFT_PART_INSTALL/
+      flutter build linux --release --dart-define-from-file=.env --target $FLUTTER_TARGET --flavor $FLUTTER_FLAVOR
+      cp -r build/linux/*/$FLUTTER_FLAVOR/release/bundle/* $CRAFT_PART_INSTALL/

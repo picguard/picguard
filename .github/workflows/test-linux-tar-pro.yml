@@ -42,18 +42,13 @@ jobs:
         env:
           ENV_KEY: ${{ secrets.ENV_STG_BASE64 }}
 
-      - name: Copy files to the linux folder
-        run: |
-          cp "$(pwd)/linux/pro/CMakeLists.txt" "$(pwd)/linux/CMakeLists.txt"
-          cp "$(pwd)/linux/pro/my_application.cc" "$(pwd)/linux/runner/my_application.cc"
-
       - name: Install Flutter dependencies
         run: flutter pub get
 
       - name: Build flutter
         run: |
           export SENTRY_NATIVE_BACKEND=breakpad
-          flutter build linux --dart-define-from-file=.env --target lib/main_pro.dart
+          flutter build linux --dart-define-from-file=.env --target lib/main_pro.dart --flavor pro
 
       - name: Set version
         id: version_step
@@ -77,7 +72,7 @@ jobs:
           archiveName="picguard-pro-"$VERSION_SHORT.$BUILD_NUMBER"-linux-amd64.tar.gz"
           tar -czaf $archiveName ./*
           mv $archiveName "$GITHUB_WORKSPACE/"
-        working-directory: build/linux/x64/release/bundle
+        working-directory: build/linux/x64/pro/release/bundle
         env:
           VERSION_SHORT: ${{ steps.version_step.outputs.version_short }}
           BUILD_NUMBER: ${{ steps.version_step.outputs.build_number }}

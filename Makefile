@@ -97,6 +97,22 @@ macos_pro:
 	echo "╠ Releasing bundle..."
 	fvm flutter build macos --dart-define-from-file=".env.$(ENV).local" --target lib/main_pro.dart --flavor pro
 
+windows_free:
+	echo "╠ Releasing bundle..."
+	fvm flutter build windows --dart-define-from-file=".env.$(ENV).local" --target lib/main_free.dart --flavor free
+
+windows_pro:
+	echo "╠ Releasing bundle..."
+	fvm flutter build windows --dart-define-from-file=".env.$(ENV).local" --target lib/main_pro.dart --flavor pro
+
+linux_free:
+	echo "╠ Releasing bundle..."
+	fvm flutter build linux --dart-define-from-file=".env.$(ENV).local" --target lib/main_free.dart --flavor free
+
+linux_pro:
+	echo "╠ Releasing bundle..."
+	fvm flutter build linux --dart-define-from-file=".env.$(ENV).local" --target lib/main_pro.dart --flavor pro
+
 web_free:
 	echo "╠ Releasing web..."
 	fvm flutter build web --dart-define-from-file=".env.$(ENV).local" --target lib/main_free.dart

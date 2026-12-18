@@ -29,11 +29,6 @@ jobs:
         env:
           ENV_KEY: ${{ secrets.ENV_STG_BASE64 }}
 
-      - name: Copy files to the linux folder
-        run: |
-          cp "$(pwd)/linux/pro/CMakeLists.txt" "$(pwd)/linux/CMakeLists.txt"
-          cp "$(pwd)/linux/pro/my_application.cc" "$(pwd)/linux/runner/my_application.cc"
-
       - name: Install yq
         run: |
           if ! command -v yq >/dev/null 2>&1; then
@@ -81,10 +76,6 @@ jobs:
         env:
           VERSION_SHORT: ${{ steps.version_step.outputs.version_short }}
           BUILD_NUMBER: ${{ steps.version_step.outputs.build_number }}
-
-      # Package the build.
-      - name: Copy build for snap
-        run: ls -la *.snap
 
       - uses: actions/upload-artifact@v7
         with:

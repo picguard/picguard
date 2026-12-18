@@ -48,11 +48,6 @@ jobs:
         env:
           ENV_KEY: ${{ secrets.ENV_STG_BASE64 }}
 
-      - name: Copy files to the linux folder
-        run: |
-          cp "$(pwd)/linux/pro/CMakeLists.txt" "$(pwd)/linux/CMakeLists.txt"
-          cp "$(pwd)/linux/pro/my_application.cc" "$(pwd)/linux/runner/my_application.cc"
-
       - name: Install fastforge
         run: |
           curl -fsSL https://fastforge.dev/install.sh | sh
@@ -71,7 +66,7 @@ jobs:
           export SENTRY_NATIVE_BACKEND=breakpad
           fastforge package \
             --skip-clean \
-            --flutter-build-args "dart-define-from-file=.env,target=lib/main_pro.dart" \
+            --flutter-build-args "dart-define-from-file=.env,target=lib/main_pro.dart,flavor=pro" \
             --platform linux \
             --targets rpm \
             --artifact-name '{{name}}-pro-{{build_name}}.{{build_number}}-{{platform}}-amd64.{{ext}}'
