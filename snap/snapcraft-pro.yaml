@@ -27,7 +27,7 @@ slots:
     name: com.kjxbyz.PicGuardPro # adjust accordingly to your app name and
 apps:
   picguard-pro:
-    command: picguard-pro
+    command: picguard
     extensions: [gnome] # gnome includes the libraries required by flutter
     plugs:
       - network
