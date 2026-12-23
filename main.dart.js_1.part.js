@@ -1,12 +1,12 @@
 ((a,b)=>{a[b]=a[b]||{}})(self,"$__dart_deferred_initializers__")
 $__dart_deferred_initializers__.current=function(a,b,c,$){var B,C,A={
-bED(d,e,f){var w=null,v=new B.lU(C.v_,x.c),u=new B.lU(C.iU,x.c)
-u=new A.ahs(v,u)
-u.Od(d,w,e,w)
-v.r=A.c1e(u)
+bFz(d,e,f){var w=null,v=new B.lW(C.v6,x.c),u=new B.lW(C.iX,x.c)
+u=new A.ahB(v,u)
+u.Oq(d,w,e,w)
+v.r=A.c2c(u)
 return u},
-c18(d,e){var w
-switch(e){case"appName":w=new A.boy()
+c26(d,e){var w
+switch(e){case"appName":w=new A.bpg()
 break
 case"homePage.appPreview":w=y.p
 break
@@ -48,7 +48,7 @@ case"homePage.dragging":w="Trascinamento"
 break
 case"homePage.cancelDrag":w="Trascinamento annullato"
 break
-case"homePage.limitValidator":w=new A.boz()
+case"homePage.limitValidator":w=new A.bph()
 break
 case"homePage.formatValidator":w="Supportare solo i formati PNG e JPEG"
 break
@@ -62,19 +62,19 @@ case"homePage.savedSuccess":w="Salvataggio riuscito"
 break
 case"homePage.savedFailure":w="Impossibile salvare l'immagine(i)"
 break
-case"homePage.saveInfo":w=new A.boA()
+case"homePage.saveInfo":w=new A.bpi()
 break
 case"homePage.appNoUpdates":w="L'app \xe8 aggiornata."
 break
 case"homePage.backgroundCheckingStopped":w="Il controllo dei precedenti \xe8 stato interrotto"
 break
-case"homePage.backgroundCheckingAvailable":w=new A.boB()
+case"homePage.backgroundCheckingAvailable":w=new A.bpj()
 break
-case"homePage.backgroundCheckingStarted":w=new A.boD()
+case"homePage.backgroundCheckingStarted":w=new A.bpl()
 break
-case"aboutPage.version":w=new A.boE()
+case"aboutPage.version":w=new A.bpm()
 break
-case"aboutPage.copyright":w=new A.boF()
+case"aboutPage.copyright":w=new A.bpn()
 break
 case"aboutPage.slogan":w="Le tue foto, la tua firma."
 break
@@ -88,7 +88,7 @@ case"aboutPage.thirdPartyLicense":w="Licenze di terze parti"
 break
 case"donatePage.title":w="Supporta lo sviluppatore"
 break
-case"donatePage.description":w=new A.boG()
+case"donatePage.description":w=new A.bpo()
 break
 case'donatePage.tiers."0"':w="Un piccolo gesto"
 break
@@ -124,15 +124,15 @@ case"colors.orange":w="Arancione"
 break
 case"colors.blue":w="Blu"
 break
-case"menus.about":w=new A.boH()
+case"menus.about":w=new A.bpp()
 break
-case"menus.hide":w=new A.boI()
+case"menus.hide":w=new A.bpq()
 break
 case"menus.hideOthers":w="Nascondere gli altri"
 break
 case"menus.showAll":w="Mostra tutto"
 break
-case"menus.exit":w=new A.boJ()
+case"menus.exit":w=new A.bpr()
 break
 case"menus.help":w="Aiuto"
 break
@@ -168,15 +168,15 @@ case"dialogs.exitConfirm.description":w="Sei sicuro di voler chiudere questa fin
 break
 case"dialogs.permissions.photos.title":w="Consenti l'accesso al tuo album"
 break
-case"dialogs.permissions.photos.description":w=new A.boK()
+case"dialogs.permissions.photos.description":w=new A.bps()
 break
 case"dialogs.permissions.storage.title":w="Consenti l'accesso al tuo archivio"
 break
-case"dialogs.permissions.storage.description":w=new A.boL()
+case"dialogs.permissions.storage.description":w=new A.bpt()
 break
 case"dialogs.licenseDialog.licenseDialogTitle":w="Termini e Condizioni"
 break
-case"dialogs.licenseDialog.licenseDialogContentContent":w=new A.boM()
+case"dialogs.licenseDialog.licenseDialogContentContent":w=new A.bpu()
 break
 case"dialogs.licenseDialog.licenseDialogContentTip":w="Di seguito \xe8 riportato l'elenco delle autorizzazioni richieste da questa APP:"
 break
@@ -190,11 +190,11 @@ case"dialogs.licenseDialog.licenseDialogContentPrivacyPolicy":w="L'accordo sulla
 break
 case"dialogs.licenseDialog.licenseDialogContentSuffix":w=", inizia a utilizzare i nostri servizi dopo aver accettato tutti i termini."
 break
-case"dialogs.licenseDialog.iosPermissions.0":w=new A.boO()
+case"dialogs.licenseDialog.iosPermissions.0":w=new A.bpw()
 break
-case"dialogs.licenseDialog.androidPermissions.0":w=new A.boP()
+case"dialogs.licenseDialog.androidPermissions.0":w=new A.bpx()
 break
-case"dialogs.licenseDialog.androidPermissions.1":w=new A.boQ()
+case"dialogs.licenseDialog.androidPermissions.1":w=new A.bpy()
 break
 case"dialogs.settingsDialog.settings":w="Impostazioni"
 break
@@ -218,315 +218,315 @@ case"locales.zh":w="\u4e2d\u6587"
 break
 default:w=null
 break}return w},
-c1e(d){return new A.bp1(d)},
-ahs:function ahs(d,e){var _=this
+c2c(d){return new A.bpK(d)},
+ahB:function ahB(d,e){var _=this
 _.y=d
 _.CW=_.ch=_.ay=_.ax=_.at=_.as=_.Q=_.z=$
 _.a=e
 _.x=_.w=_.r=_.f=_.e=_.d=_.c=_.b=$},
-bn_:function bn_(){},
-bmK:function bmK(){},
-bmY:function bmY(){},
-bmO:function bmO(){},
-bn1:function bn1(){},
-bmM:function bmM(){},
-bmQ:function bmQ(d,e){var _=this
+bnI:function bnI(){},
+bns:function bns(){},
+bnG:function bnG(){},
+bnw:function bnw(){},
+bnK:function bnK(){},
+bnu:function bnu(){},
+bny:function bny(d,e){var _=this
 _.f=d
 _.y=_.w=$
 _.a=e
 _.e=_.c=$},
-bmR:function bmR(d,e){var _=this
+bnz:function bnz(d,e){var _=this
 _.d=d
 _.f=_.e=$
 _.a=e
 _.c=_.b=$},
-bmT:function bmT(d,e){var _=this
+bnB:function bnB(d,e){var _=this
 _.c=d
 _.d=$
 _.a=e
 _.b=$},
-avQ:function avQ(){},
-avS:function avS(){},
-bmU:function bmU(){},
-bp1:function bp1(d){this.a=d},
-boy:function boy(){},
-boz:function boz(){},
-boA:function boA(){},
-boB:function boB(){},
-boD:function boD(){},
-boE:function boE(){},
-boF:function boF(){},
-boG:function boG(){},
-boH:function boH(){},
-boI:function boI(){},
-boJ:function boJ(){},
-boK:function boK(){},
-boL:function boL(){},
-boM:function boM(){},
-boO:function boO(){},
-boP:function boP(){},
-boQ:function boQ(){},
-avU:function avU(){}}
+aw1:function aw1(){},
+aw3:function aw3(){},
+bnC:function bnC(){},
+bpK:function bpK(d){this.a=d},
+bpg:function bpg(){},
+bph:function bph(){},
+bpi:function bpi(){},
+bpj:function bpj(){},
+bpl:function bpl(){},
+bpm:function bpm(){},
+bpn:function bpn(){},
+bpo:function bpo(){},
+bpp:function bpp(){},
+bpq:function bpq(){},
+bpr:function bpr(){},
+bps:function bps(){},
+bpt:function bpt(){},
+bpu:function bpu(){},
+bpw:function bpw(){},
+bpx:function bpx(){},
+bpy:function bpy(){},
+aw5:function aw5(){}}
 B=c[0]
 C=c[2]
 A=a.updateHolder(c[3],A)
-A.ahs.prototype={
-gEy(){return this.y},
-h(d,e){var w=this.y.N1(e)
-return w==null?this.a0G(0,e):w},
-guD(){var w=this.z
+A.ahB.prototype={
+gED(){return this.y},
+h(d,e){var w=this.y.Nc(e)
+return w==null?this.a0X(0,e):w},
+guL(){var w=this.z
 return w===$?this.z=this:w},
-pY(d){switch(d.a){case 0:return"PicGuard"
+q3(d){switch(d.a){case 0:return"PicGuard"
 case 1:return"PicGuard Pro"}},
 gfh(){var w=this,v=w.Q
-if(v===$){w.guD()
-w.Q!==$&&B.ai()
-v=w.Q=new A.bn_()}return v},
-gpU(){var w=this,v=w.as
-if(v===$){w.guD()
-w.as!==$&&B.ai()
-v=w.as=new A.bmK()}return v},
-gjH(){var w=this,v=w.at
-if(v===$){w.guD()
-w.at!==$&&B.ai()
-v=w.at=new A.bmY()}return v},
-gt1(){var w=this,v=w.ax
-if(v===$){w.guD()
-w.ax!==$&&B.ai()
-v=w.ax=new A.bmO()}return v},
-gyR(){var w=this,v=w.ay
-if(v===$){w.guD()
-w.ay!==$&&B.ai()
-v=w.ay=new A.bn1()}return v},
+if(v===$){w.guL()
+w.Q!==$&&B.ah()
+v=w.Q=new A.bnI()}return v},
+gq_(){var w=this,v=w.as
+if(v===$){w.guL()
+w.as!==$&&B.ah()
+v=w.as=new A.bns()}return v},
+gjJ(){var w=this,v=w.at
+if(v===$){w.guL()
+w.at!==$&&B.ah()
+v=w.at=new A.bnG()}return v},
+gtb(){var w=this,v=w.ax
+if(v===$){w.guL()
+w.ax!==$&&B.ah()
+v=w.ax=new A.bnw()}return v},
+gyY(){var w=this,v=w.ay
+if(v===$){w.guL()
+w.ay!==$&&B.ah()
+v=w.ay=new A.bnK()}return v},
 geK(){var w=this,v=w.ch
-if(v===$){w.guD()
-w.ch!==$&&B.ai()
-v=w.ch=new A.bmM()}return v},
-ghY(){var w,v=this,u=v.CW
-if(u===$){w=v.guD()
-v.CW!==$&&B.ai()
-u=v.CW=new A.bmQ(w,w)}return u},
-gX6(){var w=x.g
+if(v===$){w.guL()
+w.ch!==$&&B.ah()
+v=w.ch=new A.bnu()}return v},
+gi_(){var w,v=this,u=v.CW
+if(u===$){w=v.guL()
+v.CW!==$&&B.ah()
+u=v.CW=new A.bny(w,w)}return u},
+gXm(){var w=x.g
 return B.a7(["en","English","it","Italian","zh","\u4e2d\u6587"],w,w)}}
-A.bn_.prototype={
-gTn(){return y.p},
-glD(){return y.O},
-gYF(){return"Testo"},
-gYG(){return y._},
-gYH(){return"Inserisci il testo."},
-gYE(){return y.N},
-gU0(){return"Colore"},
-gU1(){return"Seleziona un colore."},
-gXE(){return"Opacit\xe0"},
-gVy(){return"Font"},
-gVz(){return y.a},
-gVB(){return"Seleziona un font."},
-gVA(){return"Dimensione del font"},
-gYD(){return"Spaziatura del testo"},
-gYC(){return y.Q},
-gYy(){return"Interlinea"},
-gYx(){return"La spaziatura tra ogni riga di testo"},
-gV7(){return"Trascinamento"},
-X0(d,e){return"Supporta fino a "+e+" immagini, puoi anche caricare "+d+" immagini."},
-gVE(){return"Supportare solo i formati PNG e JPEG"},
-gYO(){return y.B},
-gXW(){return"Anteprima"},
-gN5(){return"Salva"},
-gN7(){return"Salvataggio riuscito"},
-gES(){return"Impossibile salvare l'immagine(i)"},
-N6(d,e){return"Sono state salvate "+e+y.I+d+" l'immagine(i)."}}
-A.bmK.prototype={
-Za(d,e){return"Versione "+e+"("+d+")"},
-Uw(d,e){return"Copyright \xa9 "+e+" "+d+". Tutti i diritti riservati."},
-gNB(){return"Le tue foto, la tua firma."},
-gY7(){return"Introduzione del progetto"},
-gTm(){return"Licenza di applicazione"},
-gTS(){return"Changelog"},
-gYK(){return"Licenze di terze parti"}}
-A.bmY.prototype={
-gf3(){return"Supporta lo sviluppatore"},
-ke(d){return"Se ti piace usare "+d+y.M},
-gYL(){var w=x.g
+A.bnI.prototype={
+gTA(){return y.p},
+glI(){return y.O},
+gYW(){return"Testo"},
+gYX(){return y._},
+gYY(){return"Inserisci il testo."},
+gYV(){return y.N},
+gUd(){return"Colore"},
+gUe(){return"Seleziona un colore."},
+gXU(){return"Opacit\xe0"},
+gVO(){return"Font"},
+gVP(){return y.a},
+gVR(){return"Seleziona un font."},
+gVQ(){return"Dimensione del font"},
+gYU(){return"Spaziatura del testo"},
+gYT(){return y.Q},
+gYP(){return"Interlinea"},
+gYO(){return"La spaziatura tra ogni riga di testo"},
+gVk(){return"Trascinamento"},
+Xg(d,e){return"Supporta fino a "+e+" immagini, puoi anche caricare "+d+" immagini."},
+gVU(){return"Supportare solo i formati PNG e JPEG"},
+gZ4(){return y.B},
+gYb(){return"Anteprima"},
+gNg(){return"Salva"},
+gNi(){return"Salvataggio riuscito"},
+gEX(){return"Impossibile salvare l'immagine(i)"},
+Nh(d,e){return"Sono state salvate "+e+y.I+d+" l'immagine(i)."}}
+A.bns.prototype={
+Zr(d,e){return"Versione "+e+"("+d+")"},
+UJ(d,e){return"Copyright \xa9 "+e+" "+d+". Tutti i diritti riservati."},
+gNN(){return"Le tue foto, la tua firma."},
+gYn(){return"Introduzione del progetto"},
+gTz(){return"Licenza di applicazione"},
+gU4(){return"Changelog"},
+gZ0(){return"Licenze di terze parti"}}
+A.bnG.prototype={
+gf4(){return"Supporta lo sviluppatore"},
+kj(d){return"Se ti piace usare "+d+y.M},
+gZ1(){var w=x.g
 return B.a7(["0","Un piccolo gesto","5","Offrimi un caff\xe8","10","Ottimo supporto","20","Supporto straordinario"],w,w)},
-gYs(){return"Ripristina acquisti"},
-gDV(){return"Elaborazione..."},
-gXZ(){return"Grazie per il tuo generoso supporto!"},
-gDU(){return y.m},
-gXq(){return y.x},
-gXo(){return y.b}}
-A.bmO.prototype={
-gZl(){return"Bianco"},
-gN2(){return"Grigio"},
-gTy(){return"Nero"},
-gqQ(){return"Rosso"},
-gXH(){return"Arancione"},
-gq_(){return"Blu"}}
-A.bn1.prototype={
-T_(d){return"Di "+d},
-gO6(){return"Supporto"},
-gZ9(){return"Accordo utente"},
-gXX(){return"Politica sulla riservatezza"}}
-A.bmM.prototype={
-gKF(){return"Ignora"},
-gMr(){return"Accendi"}}
-A.bmQ.prototype={
-gNd(){return"Seleziona un colore"},
-gNe(){return"Seleziona un carattere"},
-gpb(){var w,v=this.w
+gYJ(){return"Ripristina acquisti"},
+gE0(){return"Elaborazione..."},
+gYe(){return"Grazie per il tuo generoso supporto!"},
+gE_(){return y.m},
+gXG(){return y.x},
+gXE(){return y.b}}
+A.bnw.prototype={
+gZC(){return"Bianco"},
+gNd(){return"Grigio"},
+gTL(){return"Nero"},
+gqZ(){return"Rosso"},
+gXX(){return"Arancione"},
+gq5(){return"Blu"}}
+A.bnK.prototype={
+Tc(d){return"Di "+d},
+gOj(){return"Supporto"},
+gZq(){return"Accordo utente"},
+gYc(){return"Politica sulla riservatezza"}}
+A.bnu.prototype={
+gKP(){return"Ignora"},
+gMC(){return"Accendi"}}
+A.bny.prototype={
+gNp(){return"Seleziona un colore"},
+gNq(){return"Seleziona un carattere"},
+gpf(){var w,v=this.w
 if(v===$){w=this.f
-v=this.w=new A.bmR(w,w)}return v},
-gog(){var w,v=this.y
+v=this.w=new A.bnz(w,w)}return v},
+goo(){var w,v=this.y
 if(v===$){w=this.f
-v=this.y=new A.bmT(w,w)}return v}}
-A.bmR.prototype={
-gz1(){var w=this.e
-return w===$?this.e=new A.avQ():w},
-gwI(){var w=this.f
-return w===$?this.f=new A.avS():w}}
-A.bmT.prototype={
-gkG(){return"Impostazioni"},
-gWT(){return"Lingue"},
-gwe(){var w=this.d
-return w===$?this.d=new A.bmU():w},
-gYI(){return y.c}}
-A.avQ.prototype={
-gf3(){return"Consenti l'accesso al tuo album"},
-ke(d){return y.e+B.j(d)+y.S}}
-A.avS.prototype={
-gf3(){return"Consenti l'accesso al tuo archivio"},
-ke(d){return y.g+B.j(d)+y.j}}
-A.bmU.prototype={
-gX9(){return"Modalit\xe0 manuale"},
-gO8(){return"Modalit\xe0 automatica"},
-gJD(){return"Modalit\xe0 scura"},
-gX_(){return"Modalit\xe0 chiara"}}
-A.avU.prototype={}
+v=this.y=new A.bnB(w,w)}return v}}
+A.bnz.prototype={
+gz8(){var w=this.e
+return w===$?this.e=new A.aw1():w},
+gwN(){var w=this.f
+return w===$?this.f=new A.aw3():w}}
+A.bnB.prototype={
+gkK(){return"Impostazioni"},
+gX8(){return"Lingue"},
+gwk(){var w=this.d
+return w===$?this.d=new A.bnC():w},
+gYZ(){return y.c}}
+A.aw1.prototype={
+gf4(){return"Consenti l'accesso al tuo album"},
+kj(d){return y.e+B.j(d)+y.S}}
+A.aw3.prototype={
+gf4(){return"Consenti l'accesso al tuo archivio"},
+kj(d){return y.g+B.j(d)+y.j}}
+A.bnC.prototype={
+gXp(){return"Modalit\xe0 manuale"},
+gOl(){return"Modalit\xe0 automatica"},
+gJK(){return"Modalit\xe0 scura"},
+gXf(){return"Modalit\xe0 chiara"}}
+A.aw5.prototype={}
 var z=a.updateTypes(["k({appName!I})"])
-A.bp1.prototype={
-$1(d){return A.c18(this.a,d)},
-$S:80}
-A.boy.prototype={
+A.bpK.prototype={
+$1(d){return A.c26(this.a,d)},
+$S:88}
+A.bpg.prototype={
 $1$flavor(d){switch(d.a){case 0:return"PicGuard"
 case 1:return"PicGuard Pro"}},
 $C:"$1$flavor",
 $R:0,
-$D(){return{flavor:C.N}},
-$S:174}
-A.boz.prototype={
+$D(){return{flavor:C.O}},
+$S:175}
+A.bph.prototype={
 $2$lastImages$maxImages(d,e){return"Supporta fino a "+B.j(e)+" immagini, puoi anche caricare "+B.j(d)+" immagini."},
 $C:"$2$lastImages$maxImages",
 $R:0,
-$D(){return{lastImages:C.N,maxImages:C.N}},
-$S:175}
-A.boA.prototype={
+$D(){return{lastImages:C.O,maxImages:C.O}},
+$S:176}
+A.bpi.prototype={
 $2$failedNum$succeedNum(d,e){return"Sono state salvate "+B.j(e)+y.I+B.j(d)+" l'immagine(i)."},
 $C:"$2$failedNum$succeedNum",
 $R:0,
-$D(){return{failedNum:C.N,succeedNum:C.N}},
-$S:176}
-A.boB.prototype={
+$D(){return{failedNum:C.O,succeedNum:C.O}},
+$S:177}
+A.bpj.prototype={
 $1$latestVersion(d){return"Controllo dei precedenti: aggiornamento "+B.j(d)+" disponibile!"},
 $C:"$1$latestVersion",
 $R:0,
-$D(){return{latestVersion:C.N}},
-$S:177}
-A.boD.prototype={
+$D(){return{latestVersion:C.O}},
+$S:178}
+A.bpl.prototype={
 $1$seconds(d){return"Controllo dei precedenti avviato (ogni "+B.j(d)+"s)"},
 $C:"$1$seconds",
 $R:0,
-$D(){return{seconds:C.N}},
-$S:178}
-A.boE.prototype={
+$D(){return{seconds:C.O}},
+$S:179}
+A.bpm.prototype={
 $2$buildNumber$version(d,e){return"Versione "+B.j(e)+"("+B.j(d)+")"},
 $C:"$2$buildNumber$version",
 $R:0,
-$D(){return{buildNumber:C.N,version:C.N}},
-$S:179}
-A.boF.prototype={
+$D(){return{buildNumber:C.O,version:C.O}},
+$S:180}
+A.bpn.prototype={
 $2$appName$year(d,e){return"Copyright \xa9 "+B.j(e)+" "+B.j(d)+". Tutti i diritti riservati."},
 $C:"$2$appName$year",
 $R:0,
-$D(){return{appName:C.N,year:C.N}},
-$S:180}
-A.boG.prototype={
+$D(){return{appName:C.O,year:C.O}},
+$S:181}
+A.bpo.prototype={
 $1$appName(d){return"Se ti piace usare "+B.j(d)+y.M},
 $C:"$1$appName",
 $R:0,
-$D(){return{appName:C.N}},
+$D(){return{appName:C.O}},
 $S:9}
-A.boH.prototype={
+A.bpp.prototype={
 $1$appName(d){return"Di "+B.j(d)},
 $C:"$1$appName",
 $R:0,
-$D(){return{appName:C.N}},
+$D(){return{appName:C.O}},
 $S:9}
-A.boI.prototype={
+A.bpq.prototype={
 $1$appName(d){return"Nascondere "+B.j(d)},
 $C:"$1$appName",
 $R:0,
-$D(){return{appName:C.N}},
+$D(){return{appName:C.O}},
 $S:9}
-A.boJ.prototype={
+A.bpr.prototype={
 $1$appName(d){return"Esentato "+B.j(d)},
 $C:"$1$appName",
 $R:0,
-$D(){return{appName:C.N}},
+$D(){return{appName:C.O}},
 $S:9}
-A.boK.prototype={
+A.bps.prototype={
 $1$appName(d){return y.e+B.j(d)+y.S},
 $C:"$1$appName",
 $R:0,
-$D(){return{appName:C.N}},
+$D(){return{appName:C.O}},
 $S:9}
-A.boL.prototype={
+A.bpt.prototype={
 $1$appName(d){return y.g+B.j(d)+y.j},
 $C:"$1$appName",
 $R:0,
-$D(){return{appName:C.N}},
+$D(){return{appName:C.O}},
 $S:9}
-A.boM.prototype={
+A.bpu.prototype={
 $1$appName(d){return"La protezione della privacy e delle informazioni personali degli utenti \xe8 un principio fondamentale di "+B.j(d)+"."},
 $C:"$1$appName",
 $R:0,
-$D(){return{appName:C.N}},
+$D(){return{appName:C.O}},
 $S:9}
-A.boO.prototype={
+A.bpw.prototype={
 $1$appName(d){return"Per aggiungere una filigrana alle tue immagini, "+B.j(d)+" deve accedere alle tue foto. (NSPhotoLibraryUsageDescription)"},
 $C:"$1$appName",
 $R:0,
-$D(){return{appName:C.N}},
+$D(){return{appName:C.O}},
 $S:9}
-A.boP.prototype={
+A.bpx.prototype={
 $1$appName(d){return"Per poter utilizzare il servizio Sentry, "+B.j(d)+" deve avere accesso a Internet. (android.permission.INTERNET)"},
 $C:"$1$appName",
 $R:0,
-$D(){return{appName:C.N}},
+$D(){return{appName:C.O}},
 $S:9}
-A.boQ.prototype={
+A.bpy.prototype={
 $1$appName(d){return"Per poter salvare le immagini, "+B.j(d)+" deve accedere al tuo spazio di archiviazione. (android.permission.WRITE_EXTERNAL_STORAGE)"},
 $C:"$1$appName",
 $R:0,
-$D(){return{appName:C.N}},
+$D(){return{appName:C.O}},
 $S:9};(function installTearOffs(){var w=a.installInstanceTearOff
-w(A.avQ.prototype,"glD",0,0,null,["$1$appName"],["ke"],0,0,0)
-w(A.avS.prototype,"glD",0,0,null,["$1$appName"],["ke"],0,0,0)})();(function inheritance(){var w=a.mixin,v=a.inherit,u=a.inheritMany
-v(A.avU,B.h8)
-v(A.ahs,A.avU)
-v(A.bn_,B.RY)
-v(A.bmK,B.RQ)
-v(A.bmY,B.RX)
-v(A.bmO,B.RS)
-v(A.bn1,B.RZ)
-v(A.bmM,B.RR)
-v(A.bmQ,B.RT)
-v(A.bmR,B.RU)
-v(A.bmT,B.RV)
-v(A.avQ,B.EZ)
-v(A.avS,B.F_)
-v(A.bmU,B.RW)
-u(B.nS,[A.bp1,A.boy,A.boz,A.boA,A.boB,A.boD,A.boE,A.boF,A.boG,A.boH,A.boI,A.boJ,A.boK,A.boL,A.boM,A.boO,A.boP,A.boQ])
-w(A.avU,B.iS)})()
-B.bvk(b.typeUniverse,JSON.parse('{"ahs":{"h8":[],"iS":["fV","h8"]}}'))
+w(A.aw1.prototype,"glI",0,0,null,["$1$appName"],["kj"],0,0,0)
+w(A.aw3.prototype,"glI",0,0,null,["$1$appName"],["kj"],0,0,0)})();(function inheritance(){var w=a.mixin,v=a.inherit,u=a.inheritMany
+v(A.aw5,B.h8)
+v(A.ahB,A.aw5)
+v(A.bnI,B.S6)
+v(A.bns,B.RZ)
+v(A.bnG,B.S5)
+v(A.bnw,B.S0)
+v(A.bnK,B.S7)
+v(A.bnu,B.S_)
+v(A.bny,B.S1)
+v(A.bnz,B.S2)
+v(A.bnB,B.S3)
+v(A.aw1,B.F3)
+v(A.aw3,B.F4)
+v(A.bnC,B.S4)
+u(B.nW,[A.bpK,A.bpg,A.bph,A.bpi,A.bpj,A.bpl,A.bpm,A.bpn,A.bpo,A.bpp,A.bpq,A.bpr,A.bps,A.bpt,A.bpu,A.bpw,A.bpx,A.bpy])
+w(A.aw5,B.iU)})()
+B.bwe(b.typeUniverse,JSON.parse('{"ahB":{"h8":[],"iU":["fV","h8"]}}'))
 var y={S:" l'autorizzazione a visitare il tuo album.",j:" l'autorizzazione ad accedere al tuo archivio.",I:" l'immagine(i) e non \xe8 stato possibile salvare ",M:", considera una donazione. Ogni contributo aiuta a migliorare l'app.",p:"ATTENZIONE: Versione di sviluppo, basata automaticamente su ogni commit",g:"Accedi alle Impostazioni del tuo telefono per concedere a ",m:"Acquisto non riuscito. Riprova pi\xf9 tardi.",a:"Alcune lingue non supportano i font personalizzati",c:"Dopo averlo attivato, la modalit\xe0 scura verr\xe0 attivata o disattivata in base al sistema",x:"Gli acquisti in-app non sono disponibili su questo dispositivo.",_:"Il testo verr\xe0 aggiunto all'immagine come filigrana",Q:"La spaziatura tra il testo in ogni riga di testo",B:"Le operazioni di anteprima e salvataggio richiedono due clic per generare filigrane nell'immagine senza caratteri distorti",b:"Nessuna opzione di donazione disponibile al momento.",O:"Questa app non caricher\xe0 alcuna immagine sul server, tutte le operazioni vengono completate localmente",N:"Questo certificato \xe8 utilizzato solo per la gestione di xx attivit\xe0 e non \xe8 valido per altri scopi.",e:"Vai alle Impostazioni del tuo telefono per concedere a "}
-var x={g:B.a9("k"),c:B.a9("lU<fV,h8>")}};
-(a=>{a["D+Ik/UeuEGsaRv/iT3DJ0uPZMZ0="]=a.current})($__dart_deferred_initializers__);
+var x={g:B.a9("k"),c:B.a9("lW<fV,h8>")}};
+(a=>{a["snoRDmcuEtEN5CUkvJoksSmmjOg="]=a.current})($__dart_deferred_initializers__);
