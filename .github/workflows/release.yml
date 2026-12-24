@@ -3271,8 +3271,8 @@ jobs:
       - name: Install fastforge
         shell: pwsh
         run: |
-          iwr https://fastforge.dev/install.ps1 -OutFile install.ps1
-          iex (Get-Content ./install.ps1 -Raw -Encoding UTF8)
+          Set-ExecutionPolicy RemoteSigned -scope CurrentUser
+          iwr https://fastforge.dev/install.ps1 | iex
           fastforge --version
 
       - name: Install Flutter dependencies
@@ -3420,8 +3420,8 @@ jobs:
       - name: Install fastforge
         shell: pwsh
         run: |
-          iwr https://fastforge.dev/install.ps1 -OutFile install.ps1
-          iex (Get-Content ./install.ps1 -Raw -Encoding UTF8)
+          Set-ExecutionPolicy RemoteSigned -scope CurrentUser
+          iwr https://fastforge.dev/install.ps1 | iex
           fastforge --version
 
       - name: Install Flutter dependencies
@@ -3558,8 +3558,8 @@ jobs:
       - name: Install fastforge
         shell: pwsh
         run: |
-          iwr https://fastforge.dev/install.ps1 -OutFile install.ps1
-          iex (Get-Content ./install.ps1 -Raw -Encoding UTF8)
+          Set-ExecutionPolicy RemoteSigned -scope CurrentUser
+          iwr https://fastforge.dev/install.ps1 | iex
           fastforge --version
 
       - name: Install Flutter dependencies
@@ -3707,8 +3707,8 @@ jobs:
       - name: Install fastforge
         shell: pwsh
         run: |
-          iwr https://fastforge.dev/install.ps1 -OutFile install.ps1
-          iex (Get-Content ./install.ps1 -Raw -Encoding UTF8)
+          Set-ExecutionPolicy RemoteSigned -scope CurrentUser
+          iwr https://fastforge.dev/install.ps1 | iex
           fastforge --version
 
       - name: Install Flutter dependencies
@@ -4342,8 +4342,8 @@ jobs:
       - name: Install fastforge
         shell: pwsh
         run: |
-          iwr https://fastforge.dev/install.ps1 -OutFile install.ps1
-          iex (Get-Content ./install.ps1 -Raw -Encoding UTF8)
+          Set-ExecutionPolicy RemoteSigned -scope CurrentUser
+          iwr https://fastforge.dev/install.ps1 | iex
           fastforge --version
 
       - name: Install Flutter dependencies
@@ -4473,8 +4473,8 @@ jobs:
       - name: Install fastforge
         shell: pwsh
         run: |
-          iwr https://fastforge.dev/install.ps1 -OutFile install.ps1
-          iex (Get-Content ./install.ps1 -Raw -Encoding UTF8)
+          Set-ExecutionPolicy RemoteSigned -scope CurrentUser
+          iwr https://fastforge.dev/install.ps1 | iex
           fastforge --version
 
       - name: Install Flutter dependencies
@@ -4604,8 +4604,8 @@ jobs:
       - name: Install fastforge
         shell: pwsh
         run: |
-          iwr https://fastforge.dev/install.ps1 -OutFile install.ps1
-          iex (Get-Content ./install.ps1 -Raw -Encoding UTF8)
+          Set-ExecutionPolicy RemoteSigned -scope CurrentUser
+          iwr https://fastforge.dev/install.ps1 | iex
           fastforge --version
 
       - name: Install Flutter dependencies
@@ -4735,8 +4735,8 @@ jobs:
       - name: Install fastforge
         shell: pwsh
         run: |
-          iwr https://fastforge.dev/install.ps1 -OutFile install.ps1
-          iex (Get-Content ./install.ps1 -Raw -Encoding UTF8)
+          Set-ExecutionPolicy RemoteSigned -scope CurrentUser
+          iwr https://fastforge.dev/install.ps1 | iex
           fastforge --version
 
       - name: Install Flutter dependencies
@@ -4829,8 +4829,8 @@ jobs:
       - name: Install fastforge
         shell: pwsh
         run: |
-          iwr https://fastforge.dev/install.ps1 -OutFile install.ps1
-          iex (Get-Content ./install.ps1 -Raw -Encoding UTF8)
+          Set-ExecutionPolicy RemoteSigned -scope CurrentUser
+          iwr https://fastforge.dev/install.ps1 | iex
           fastforge --version
 
       - name: Install Flutter dependencies
@@ -4911,8 +4911,8 @@ jobs:
       - name: Install fastforge
         shell: pwsh
         run: |
-          iwr https://fastforge.dev/install.ps1 -OutFile install.ps1
-          iex (Get-Content ./install.ps1 -Raw -Encoding UTF8)
+          Set-ExecutionPolicy RemoteSigned -scope CurrentUser
+          iwr https://fastforge.dev/install.ps1 | iex
           fastforge --version
 
       - name: Install Flutter dependencies
@@ -4993,8 +4993,8 @@ jobs:
       - name: Install fastforge
         shell: pwsh
         run: |
-          iwr https://fastforge.dev/install.ps1 -OutFile install.ps1
-          iex (Get-Content ./install.ps1 -Raw -Encoding UTF8)
+          Set-ExecutionPolicy RemoteSigned -scope CurrentUser
+          iwr https://fastforge.dev/install.ps1 | iex
           fastforge --version
 
       - name: Install Flutter dependencies
@@ -5075,8 +5075,8 @@ jobs:
       - name: Install fastforge
         shell: pwsh
         run: |
-          iwr https://fastforge.dev/install.ps1 -OutFile install.ps1
-          iex (Get-Content ./install.ps1 -Raw -Encoding UTF8)
+          Set-ExecutionPolicy RemoteSigned -scope CurrentUser
+          iwr https://fastforge.dev/install.ps1 | iex
           fastforge --version
 
       - name: Install Flutter dependencies
